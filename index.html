@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tampa Bay Puppy Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FC; --surface:#EEE8F6; --panel:#FFFFFF; --ink:#1F1A30; --ink-soft:#585170;
+  --brand:#3B0B6B; --brand-mid:#6E58A0; --line-rest:#A898C6; --line-faded:#DCD5E8;
+  --amber:#F2A11F; --road:#0E2148; --road-mark:#FFFFFF; --rule:#DAD3E7;
+  --fl-band:#EAF4FA; --on-brand:#FFFFFF; --focus:#F2A11F; --deep:#1C0638;
+  --head:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Open Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141020; --surface:#221A35; --panel:#1A1428; --ink:#EEE9F7; --ink-soft:#B5ACC9;
+    --brand:#CDB8F2; --brand-mid:#A28FD0; --line-rest:#7D6CA6; --line-faded:#352C4B;
+    --amber:#F5AE3A; --road:#2C2A5A; --road-mark:#E8E2F5; --rule:#3A3152;
+    --fl-band:#18233A; --on-brand:#1A1030; --deep:#0D0818; color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h2{font-family:var(--head);font-weight:800;color:var(--brand);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.015em;max-width:22ch}
+h3{font-family:var(--head);font-weight:800;line-height:1.25}
+.eyebrow{font:700 .78rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.intro{max-width:64ch;color:var(--ink-soft);margin:0 0 32px;font-size:1.05rem}
+section{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:70px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.wordmark{font-family:var(--head);font-weight:800;color:var(--brand);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.wordmark svg{flex:none}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.lnk{display:block;padding:7px 12px;border-radius:999px;font:600 .84rem var(--body);color:var(--ink-soft);text-decoration:none;white-space:nowrap}
+.nav a.lnk:hover{color:var(--ink);background:var(--surface)}
+.nav a.lnk.on{color:var(--on-brand);background:var(--brand)}
+@media (max-width:860px){.nav .wrap{gap:10px}.wordmark span{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,7vw,90px) 0 0}
+.hero h1{font-family:var(--head);font-weight:800;color:var(--brand);font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.03em;margin:0;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero-lede{max-width:56ch;font-size:clamp(1.05rem,1.6vw,1.25rem);margin:22px 0 0;color:var(--ink-soft)}
+#hero-road{margin:clamp(24px,4vw,44px) 0 0;width:100%}
+#hero-road svg{display:block;width:100%;height:auto;overflow:visible}
+.road{fill:none;stroke:var(--road);stroke-width:30}
+.roadmark{fill:none;stroke:var(--road-mark);stroke-width:2;stroke-dasharray:10 12}
+.hs-st{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .45s ease,transform .45s ease}
+.hs-st.on{opacity:1;transform:none}
+.hs-dot{fill:var(--road-mark);stroke:var(--road);stroke-width:4}
+.hs-st.home .hs-dot{fill:var(--amber)}
+.hs-n{font:800 11px var(--head);fill:var(--amber);letter-spacing:.1em}
+.hs-t{font:700 15px var(--head);fill:var(--ink)}
+.hs-s{font:400 12.5px var(--body);fill:var(--ink-soft)}
+#heroPaw circle{fill:var(--amber);stroke:var(--panel);stroke-width:3}
+.paw{fill:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,48px) 0 0}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:20px 22px}
+.stat b{display:block;font:800 clamp(2rem,4vw,3rem) var(--head);color:var(--brand);line-height:1;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;color:var(--ink-soft);font-size:.95rem}
+.src{font-size:.82rem;color:var(--ink-soft);margin:10px 0 0}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px}
+.why-card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:24px 26px}
+.why-card.dark{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.why-card.dark h3{color:var(--on-brand)}
+.why-card h3{margin:0 0 12px;font-size:1.15rem;color:var(--brand)}
+.why-card p{margin:0 0 10px}
+.qlist{list-style:none;padding:0;margin:0;counter-reset:q}
+.qlist li{counter-increment:q;display:flex;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--on-brand) 20%,transparent);font-weight:600}
+.qlist li:first-child{border-top:0}
+.qlist li::before{content:counter(q,decimal-leading-zero);font:800 .8rem var(--head);color:var(--amber);padding-top:3px}
+@media (max-width:960px){.why-grid{grid-template-columns:1fr}}
+
+/* framework */
+.fw{background:var(--panel);border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.fw-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.fw-top p{margin:0;color:var(--ink-soft);max-width:60ch}
+.toggle{display:inline-flex;border:1.5px solid var(--brand-mid);border-radius:999px;padding:3px;gap:2px}
+.toggle button{border:0;background:transparent;color:var(--ink);font:600 .86rem var(--body);padding:7px 16px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.fw-row{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr 54px .9fr;align-items:stretch}
+.role-card{border-radius:18px;padding:18px;background:var(--surface);position:relative;transition:transform .35s,box-shadow .35s}
+.role-card.home{background:var(--brand);color:var(--on-brand)}
+.role-card .num{font:800 .78rem var(--head);color:var(--amber);letter-spacing:.12em}
+.role-card h3{margin:4px 0 6px;font-size:1.12rem;color:var(--brand)}
+.role-card.home h3{color:var(--on-brand)}
+.role-card p{margin:0;font-size:.92rem}
+.role-card .ask{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-rest);font-style:italic;font-size:.9rem;color:var(--ink-soft);display:none}
+.role-card.home .ask{color:color-mix(in srgb,var(--on-brand) 85%,transparent);border-top-color:color-mix(in srgb,var(--on-brand) 40%,transparent)}
+.fw.back .role-card .ask{display:block}
+.role-card.pulse{transform:translateY(-4px);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--brand) 60%,transparent)}
+.fw-arrow{display:flex;align-items:center;justify-content:center}
+.fw-arrow svg{width:46px;height:24px;overflow:visible;transition:transform .5s}
+.fw.back .fw-arrow svg{transform:scaleX(-1)}
+.fw-arrow line{stroke:var(--line-rest);stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round;animation:flow 0.8s linear infinite}
+.fw-arrow path{fill:var(--amber)}
+.fw-foot{margin:18px 0 0;padding:14px 18px;border-left:4px solid var(--amber);background:var(--fl-band);border-radius:0 12px 12px 0;font-size:.95rem}
+@media (max-width:900px){.fw-row{grid-template-columns:1fr}.fw-arrow{height:40px}.fw-arrow svg{transform:rotate(90deg)}.fw.back .fw-arrow svg{transform:rotate(-90deg)}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+
+/* origins */
+.orig{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.orig-col{border-radius:22px;padding:22px 24px;border:1px solid var(--rule)}
+.orig-col.local{background:var(--fl-band)}
+.orig-col.out{background:var(--panel)}
+.orig-col h3{margin:0 0 4px;color:var(--brand);font-size:1.2rem}
+.orig-col > p{margin:0 0 16px;color:var(--ink-soft);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .9rem var(--body);border:1.5px solid var(--brand-mid);color:var(--ink);background:var(--panel);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .2s}
+.chip:hover{background:var(--brand);color:var(--on-brand);transform:translateY(-1px)}
+.chip .go{font-size:.8em;opacity:.7}
+.chip.none{border-style:dashed;color:var(--ink-soft);cursor:default;background:transparent}
+.chip.none:hover{transform:none;background:transparent;color:var(--ink-soft)}
+.orig-note{margin:16px 0 0;font-size:.88rem;font-style:italic;color:var(--ink-soft)}
+@media (max-width:820px){.orig{grid-template-columns:1fr}}
+
+/* explorer */
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px;margin:0 0 18px;scrollbar-width:thin}
+.tab{flex:none;border:1.5px solid var(--rule);background:var(--panel);color:var(--ink);font:700 .86rem var(--head);padding:9px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab .k{font:800 .7rem var(--head);color:var(--amber)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tab .new,#map .picker .new{font:800 .62rem var(--head);letter-spacing:.06em;text-transform:uppercase;background:var(--amber);color:#1A1030;border-radius:999px;padding:2px 7px}
+#map .picker .new{margin-left:6px;vertical-align:1px}
+#map .grp{font:700 .72rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.graph{background:var(--panel);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+.graph .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.graph .scroller svg{display:block;width:100%;min-width:780px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 20px 16px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:80px}
+.side-card{background:var(--surface);border-radius:18px;padding:20px 22px}
+.side-card h3{margin:0 0 6px;font-size:1.3rem;color:var(--ink)}
+.side-card .flowtag{font:600 .82rem var(--body);color:var(--brand);margin:0 0 10px}
+.side-card p{margin:0 0 10px;font-size:.95rem}
+.meter{display:flex;gap:4px;margin:6px 0 6px}
+.meter i{flex:1;height:8px;border-radius:4px;background:var(--line-faded)}
+.meter i.on{background:var(--amber)}
+.meter-l{font:700 .8rem var(--head);color:var(--brand);display:flex;justify-content:space-between}
+.meter-l span{color:var(--ink-soft);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:700 .86rem var(--head);border-radius:999px;padding:9px 16px;cursor:pointer;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);display:inline-flex;align-items:center;gap:8px}
+.btn.secondary{background:transparent;color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.detail{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:18px 20px;min-height:120px}
+.detail .role{display:inline-block;font:600 .76rem var(--body);color:var(--brand);background:var(--surface);border-radius:999px;padding:2px 10px;margin:0 0 8px}
+.detail h4{font:800 1.05rem var(--head);margin:0 0 6px}
+.detail p{margin:0;font-size:.93rem}
+.detail .hint{color:var(--ink-soft);font-style:italic}
+@media (max-width:1080px){.xp{grid-template-columns:1fr}.side{position:static}}
+
+.colhead{font:700 13px var(--head);fill:var(--brand)}
+.colbar{fill:var(--brand)}
+.edge{fill:none;stroke:var(--line-rest);stroke-width:2.5;transition:stroke .3s,opacity .3s}
+.edge.partial{stroke-dasharray:8 6}
+.edge.lost{stroke-dasharray:1 7;stroke-linecap:round}
+.edge.ctrl{stroke-dasharray:4 4}
+.edge-flow{fill:none;stroke:var(--brand-mid);stroke-width:2.5;stroke-dasharray:2 16;stroke-linecap:round;animation:flow2 1.1s linear infinite;opacity:.9;pointer-events:none;transition:opacity .3s}
+@keyframes flow2{to{stroke-dashoffset:-18}}
+.edge.on{stroke:var(--amber);stroke-width:3.5}
+.edge-flow.on{stroke:#fff;opacity:1}
+.edge.dim,.edge-flow.dim{opacity:.15}
+.nd{cursor:pointer;transition:opacity .3s}
+.nd rect{fill:var(--panel);stroke:var(--brand-mid);stroke-width:1.5;transition:stroke .3s,fill .3s,stroke-width .3s}
+.nd.origin rect{fill:var(--surface)}
+.nd.home rect{fill:var(--brand);stroke:var(--brand)}
+.nd.home .t{fill:var(--on-brand)}
+.nd.home .s{fill:color-mix(in srgb,var(--on-brand) 80%,transparent)}
+.nd.unknown rect{stroke-dasharray:4 4}
+.nd .t{font:700 14px var(--head);fill:var(--ink)}
+.nd .s{font:400 11.5px var(--body);fill:var(--ink-soft)}
+.nd.on rect,.nd.sel rect{stroke:var(--amber);stroke-width:3}
+.nd.dim{opacity:.3}
+.nd:focus{outline:none}
+.nd:focus-visible rect{stroke:var(--focus);stroke-width:4}
+.marker circle{fill:var(--amber);stroke:var(--panel);stroke-width:3}
+
+.info{display:grid;grid-template-columns:auto 1fr;gap:18px;margin:22px 0 0;background:var(--fl-band);border-radius:20px;padding:22px 24px}
+.info .ico{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+.info h4{font:800 1rem var(--head);color:var(--brand);margin:0 0 6px}
+.info p{margin:0 0 8px;font-size:.96rem;max-width:90ch}
+.info p:last-child{margin:0}
+
+/* stories */
+.story{margin:22px 0 0;background:var(--panel);border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.story + .story{margin-top:16px}
+.story-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.story-h h3{margin:0;font-size:1.45rem;color:var(--brand)}
+.story-h .who{font:600 .86rem var(--body);color:var(--ink-soft)}
+.steps{display:flex;gap:0;overflow-x:auto;padding:4px 2px 12px;list-style:none;margin:0;scroll-snap-type:x proximity}
+.steps li{flex:0 0 190px;scroll-snap-align:start;display:flex;align-items:stretch}
+.steps .sc{flex:1;border-radius:14px;padding:14px;background:var(--surface);font-size:.9rem;line-height:1.45;opacity:.35;transform:translateY(6px);transition:opacity .45s,transform .45s,background .3s}
+.steps .sc.hid{background:repeating-linear-gradient(135deg,var(--surface),var(--surface) 8px,color-mix(in srgb,var(--surface) 70%,var(--line-faded)) 8px,color-mix(in srgb,var(--surface) 70%,var(--line-faded)) 16px)}
+.steps .sc .n{display:block;font:800 .72rem var(--head);color:var(--amber);letter-spacing:.1em;margin:0 0 6px}
+.steps .sc .v{display:block;font:600 .72rem var(--body);color:var(--brand-mid);margin-top:8px}
+.steps.lit .sc{opacity:1;transform:none}
+.steps .ar{flex:0 0 26px;display:flex;align-items:center;justify-content:center}
+.steps .ar svg{width:20px;height:14px}
+.steps li:last-child .ar{display:none}
+.story details{margin-top:12px}
+.story summary{cursor:pointer;font:700 .9rem var(--head);color:var(--brand)}
+.story details p{max-width:76ch;margin:12px 0 0}
+.story .moral{margin:16px 0 0;border-left:4px solid var(--amber);padding:4px 0 4px 14px;font-weight:600;max-width:80ch}
+
+/* full map: trace-a-puppy tracer */
+#map .tracer{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
+@media (min-width:1121px){#map .scroller{max-height:calc(100vh - 190px);overflow:auto}}
+#map .mapwrap{position:sticky;top:76px;margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+@media (max-width:1120px){#map .tracer{grid-template-columns:minmax(0,1fr);gap:0}#map .mapwrap{position:static;order:3;margin:0 0 16px}#map .panel{display:contents}#map .choose{order:1}#map .controls{order:2}#map .tcard{order:4}}
+#map .panel-label{font:700 .9rem var(--head);color:var(--brand);margin:0 0 8px}
+#map .picker button{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:4px solid var(--rule);padding:9px 14px;margin:0 0 5px;font:inherit;color:var(--ink);cursor:pointer;border-radius:0 10px 10px 0;transition:background .2s}
+#map .picker button:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+#map .picker button[aria-pressed="true"]{border-left-color:var(--amber);background:var(--surface)}
+#map .picker .q{font-family:var(--head);font-weight:700;font-size:.96rem;display:block;line-height:1.3}
+#map .picker .who{font-size:.82rem;color:var(--ink-soft)}
+#map .picker .pw{display:inline-block;font:700 .66rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-mid);margin-left:6px}
+#map .viewtoggle{display:inline-flex;border:1.5px solid var(--brand-mid);border-radius:999px;padding:3px;margin:12px 0 14px;gap:2px}
+#map .viewtoggle button{border:0;background:transparent;color:var(--ink);font:600 .86rem var(--body);padding:6px 14px;border-radius:999px;cursor:pointer}
+#map .viewtoggle button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+#map .controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#map .controls[hidden]{display:none}
+#map .tcard{background:var(--surface);border-radius:18px;padding:20px 22px}
+#map .trail{display:flex;align-items:center;margin:0 0 14px;font-size:.75rem;color:var(--ink-soft)}
+#map .trail .end{margin:0 8px}
+#map .trail i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line-rest);background:var(--panel);flex:none}
+#map .trail i.done{background:var(--amber);border-color:var(--amber)}
+#map .trail i.now{box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 35%,transparent)}
+#map .trail b{height:2px;width:18px;background:var(--line-rest);flex:none}
+#map .where{font-size:.84rem;color:var(--ink-soft);margin:0 0 6px}
+#map .role{display:inline-block;font:600 .78rem var(--body);color:var(--brand);background:var(--panel);border-radius:999px;padding:2px 10px;margin:0 0 8px}
+#map .tcard h3{font-size:1.25rem;color:var(--ink);margin:0 0 8px}
+#map .tcard p{margin:0 0 12px}
+#map .records h4{font:700 .86rem var(--head);margin:14px 0 6px;color:var(--brand)}
+#map .records ul{margin:0 0 12px;padding-left:1.15em}
+#map .records li{margin:0 0 3px}
+#map .norec{color:var(--ink-soft)}
+#map .vis{font-size:.92rem;color:var(--ink-soft);font-style:italic;margin:0}
+#map .verdict{border-left:4px solid var(--amber);padding:4px 0 4px 14px;margin:16px 0 0;font-weight:600}
+#map .verdict.lost{border-left-style:dotted}
+#map .openpw{margin-top:14px;background:none;border:0;padding:0;font:700 .86rem var(--head);color:var(--brand);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#map .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tmap{display:block;width:100%;min-width:860px;height:auto}
+#map .legend .note{flex-basis:100%;font-style:italic}
+#tmap .colhead{font:700 14px var(--head);fill:var(--brand)}
+#tmap .colsub{font:400 12px var(--body);fill:var(--ink-soft)}
+#tmap .colbar{fill:var(--brand)}
+#tmap .band{fill:var(--fl-band)}
+#tmap .stateline{stroke:var(--brand-mid);stroke-width:1.5;stroke-dasharray:6 6}
+#tmap .bandlbl{font:600 12px var(--body);fill:var(--ink-soft)}
+#tmap .seg{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke:var(--line-rest);transition:stroke .35s,opacity .35s}
+#tmap .seg.partial{stroke-dasharray:12 9;stroke-linecap:butt}
+#tmap .seg.lost{stroke-dasharray:.1 11}
+#tmap .seg.traced{stroke:var(--amber)}
+#tmap .seg.ahead{stroke:var(--line-rest)}
+#tmap .seg.other{stroke:var(--line-faded);opacity:.75}
+#tmap .seg.viewhidden{opacity:.08}
+#tmap .st{cursor:pointer;transition:opacity .35s}
+#tmap .st .dot{fill:var(--panel);stroke:var(--brand-mid);stroke-width:3;transition:stroke .35s,fill .35s}
+#tmap .st.home .dot{fill:var(--brand);stroke:var(--brand)}
+#tmap .st.unknown .dot{stroke-dasharray:3 3}
+#tmap .st.reached .dot,#tmap .st.current .dot{stroke:var(--amber)}
+#tmap .st.home.reached .dot,#tmap .st.home.current .dot{fill:var(--amber)}
+#tmap .st.other{opacity:.35}
+#tmap .st.pending .t,#tmap .st.pending .s{opacity:.5}
+#tmap .st.viewhidden{opacity:.1}
+#tmap .st .t{font:700 14px var(--head);fill:var(--ink)}
+#tmap .st .s{font:400 12px var(--body);fill:var(--ink-soft)}
+#tmap .st .t,#tmap .st .s{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+#tmap .st.inband .t,#tmap .st.inband .s{stroke:var(--fl-band)}
+#tmap .st .doc{fill:none;stroke:var(--brand-mid);stroke-width:1.4;stroke-linejoin:round}
+#tmap .st:focus{outline:none}
+#tmap .st:focus-visible .dot{stroke:var(--focus);stroke-width:5}
+#tmap .qmark{font:800 13px var(--head);fill:var(--brand-mid);text-anchor:middle;pointer-events:none}
+#tmap.seen-mode .seg.other,#tmap.seen-mode .st.other{opacity:.15}
+#tmarker circle{fill:var(--amber);stroke:var(--panel);stroke-width:3}
+#tmarker .paw{fill:#FFFFFF}
+@media (prefers-reduced-motion: reduce){#tmap .seg,#tmap .st,#tmap .st .dot{transition:none}}
+
+/* findings */
+.spectrum{background:var(--panel);border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.spec-bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line-faded),var(--amber));margin:14px 0 10px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tier h5{font:800 .78rem var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.tier div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tier button{font:700 .88rem var(--head);border:1.5px solid var(--brand-mid);background:var(--panel);color:var(--brand);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tier button:hover{background:var(--brand);color:var(--on-brand)}
+@media (max-width:700px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pin{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--panel);border:3px solid var(--brand);cursor:pointer;padding:0;transition:transform .2s}
+.pin:hover,.pin:focus-visible{transform:translate(-50%,-50%) scale(1.25)}
+.pin span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(-35deg);transform-origin:bottom left;white-space:nowrap;font:700 .78rem var(--head);color:var(--ink)}
+.pin.low span{bottom:auto;top:20px;transform:translateX(-50%) rotate(-35deg);transform-origin:top left}
+.spec-ends{display:flex;justify-content:space-between;font:700 .82rem var(--head);color:var(--brand)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
+.ab > div{border-radius:18px;padding:20px 22px}
+.ab .hi{background:var(--surface)}
+.ab .lo{background:transparent;border:1.5px dashed var(--line-rest)}
+.ab h4{font:800 1.05rem var(--head);color:var(--brand);margin:0 0 4px}
+.ab p{margin:0 0 10px;color:var(--ink-soft);font-size:.92rem}
+.ab ul{margin:0;padding-left:1.1em}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0}
+.qcard{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:22px 24px}
+.qcard h4{font:800 1.12rem var(--head);color:var(--brand);margin:0 0 4px}
+.qcard > p{margin:0 0 14px;color:var(--ink-soft);font-size:.92rem}
+.qcard ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.qcard li{background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem}
+@media (max-width:820px){.ab,.qgrid{grid-template-columns:1fr}}
+
+/* next */
+.road4{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch}
+.nx{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:22px}
+.nx .n{font:800 2.2rem var(--head);color:var(--amber);line-height:1}
+.nx h4{font:800 1.08rem var(--head);color:var(--brand);margin:10px 0 6px}
+.nx p{margin:0;font-size:.92rem}
+.road4 .fw-arrow svg{width:34px}
+@media (max-width:980px){.road4{grid-template-columns:1fr}.road4 .fw-arrow{height:34px}.road4 .fw-arrow svg{transform:rotate(90deg)}}
+
+footer{padding:clamp(56px,8vw,96px) 0 40px;font-size:.86rem;color:var(--ink-soft)}
+footer p{margin:0 0 6px;max-width:80ch}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .edge-flow,.fw-arrow line{animation:none}
+  .hs-st,.steps .sc{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="wordmark" href="#top"><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="12" fill="var(--amber)"/><ellipse cx="0" cy="3" rx="4.6" ry="3.8" fill="#fff"/><circle cx="-5" cy="-2.5" r="1.9" fill="#fff"/><circle cx="-1.8" cy="-5.6" r="1.9" fill="#fff"/><circle cx="1.8" cy="-5.6" r="1.9" fill="#fff"/><circle cx="5" cy="-2.5" r="1.9" fill="#fff"/></svg><span>Tampa Bay Puppy Ecosystem</span></a>
+    <ul>
+      <li><a class="lnk" href="#why">Why</a></li>
+      <li><a class="lnk" href="#framework">Framework</a></li>
+      <li><a class="lnk" href="#origins">Origins</a></li>
+      <li><a class="lnk" href="#pathways">Pathways</a></li>
+      <li><a class="lnk" href="#map">Full map</a></li>
+      <li><a class="lnk" href="#findings">Findings</a></li>
+      <li><a class="lnk" href="#next">Next steps</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <p class="eyebrow">Tampa Bay Region · 2026</p>
+    <h1>Every puppy has a <em>pathway.</em></h1>
+    <p class="hero-lede">Mapping how puppies are produced, marketed, moved and placed with households within the Tampa Bay region, and where the trail back to the source runs out.</p>
+    <div id="hero-road"></div>
+    <div class="stats">
+      <div class="stat"><b data-count="9" data-suffix="M">9M</b><span>households in Florida</span></div>
+      <div class="stat"><b data-count="54" data-suffix="%">54%</b><span>own at least one pet</span></div>
+      <div class="stat"><b data-count="40" data-suffix="%">40%</b><span>own at least one dog</span></div>
+    </div>
+    <p class="src">How many puppies are sold or adopted in Florida each year is hard to obtain; how many households own pets is not. Source: Economic Impact of the Florida Pet Sector.</p>
+  </header>
+
+  <!-- WHY -->
+  <section id="why" aria-labelledby="why-h">
+    <p class="eyebrow">Why map this ecosystem?</p>
+    <h2 id="why-h">To see past the individual breeders in Tampa Bay.</h2>
+    <div class="why-grid">
+      <div class="why-card dark reveal">
+        <h3>What are we trying to learn?</h3>
+        <ol class="qlist">
+          <li>How are people getting puppies?</li>
+          <li>What triggers the puppy’s journey?</li>
+          <li>What are the easy-to-see sources?</li>
+          <li>Where does information disappear?</li>
+          <li>Who touches the pathway before the puppy reaches a household?</li>
+        </ol>
+      </div>
+      <div class="why-card reveal">
+        <h3>Why it matters</h3>
+        <p>Consumers will often name the final place they got the puppy, not the original source.</p>
+        <p>That tells us the “pet store,” “shelter,” or “online seller” may only be the last step.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>What this creates</h3>
+        <p>A visual way to see the flow of puppy movement, information, regulation, and gaps.</p>
+        <p>It also helps decide where any future research could focus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAMEWORK -->
+  <section id="framework" aria-labelledby="fw-h">
+    <p class="eyebrow">Framework</p>
+    <h2 id="fw-h">Three core roles, one household.</h2>
+    <p class="intro">A puppy’s journey can involve several actors, each with a different role. This is the organizing structure for every map below. The distinction matters because a puppy can come from more than one “source” depending on the pathway.</p>
+    <div class="fw reveal" id="fw">
+      <div class="fw-top">
+        <p id="fw-say">Read forward: how a puppy moves from where it was produced to the household.</p>
+        <div class="toggle" role="group" aria-label="Direction">
+          <button type="button" id="fw-f" aria-pressed="true">Puppy’s journey →</button>
+          <button type="button" id="fw-b" aria-pressed="false">← Trace it back</button>
+        </div>
+      </div>
+      <div class="fw-row">
+        <div class="role-card" data-i="0"><span class="num">01</span><h3>Puppy produced</h3><p>Who produced the puppy? The original source.</p><p class="ask">“Do you know if the puppy came from a breeder? Do you know if the original source is from Florida?”</p></div>
+        <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+        <div class="role-card" data-i="1"><span class="num">02</span><h3>Marketed and/or moved</h3><p>Intermediaries, platforms, transport, referrals.</p><p class="ask">“Where did they get it?”</p></div>
+        <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+        <div class="role-card" data-i="2"><span class="num">03</span><h3>Placement</h3><p>Who placed the puppy with the consumer?</p><p class="ask">“How did they (pet store, shelter) acquire the puppy?”</p></div>
+        <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+        <div class="role-card home" data-i="3"><span class="num">Household</span><h3>Consumer</h3><p>Who has the puppy now.</p><p class="ask">“Where did you get the puppy?”</p></div>
+      </div>
+      <p class="fw-foot" id="fw-foot">A puppy can move through several pathways before it reaches a household. A breeder can sell directly to a consumer, or to a broker or pet store. Friends, family members, online platforms, shelters, rescues, and transporters can also be part of the pathway.</p>
+    </div>
+  </section>
+
+  <!-- ORIGINS -->
+  <section id="origins" aria-labelledby="or-h">
+    <p class="eyebrow">Puppy origin categories</p>
+    <h2 id="or-h">Some sources are local. Others are upstream.</h2>
+    <p class="intro">Sources outside the region still feed into the Tampa Bay area. Select a category to jump to its pathway.</p>
+    <div class="orig">
+      <div class="orig-col local reveal"><h3>Local to Tampa Bay</h3><p>Born in the region.</p><div class="chips" id="chips-local"></div>
+        <p class="orig-note">No Amish breeders were identified in Tampa Bay, but local pet stores may source puppies from Amish breeders through brokers or transporters.</p></div>
+      <div class="orig-col out reveal"><h3>Out-of-state</h3><p>Born elsewhere, placed in Tampa Bay.</p><div class="chips" id="chips-out"></div></div>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section id="pathways" aria-labelledby="pw-h">
+    <p class="eyebrow">Pathway explorer</p>
+    <h2 id="pw-h">Follow the arrows from origin to household.</h2>
+    <p class="intro">Choose a pathway, then play a story to watch a puppy move through it. Select any stop on the map to see who they are and what they do.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Pathways"></div>
+    <div class="xp">
+      <div>
+        <figure class="graph" style="margin:0">
+          <div class="scroller" id="xp-scroller"><svg id="xp-svg" viewBox="0 0 1000 400" aria-label="Pathway map"></svg></div>
+          <figcaption class="legend">
+            <span><svg width="40" height="12" aria-hidden="true"><line x1="2" y1="6" x2="30" y2="6" stroke="var(--line-rest)" stroke-width="2.5"/><path d="M28,1 L38,6 L28,11 Z" fill="var(--line-rest)"/></svg>Pathway</span>
+            <span><svg width="40" height="12" aria-hidden="true"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--line-rest)" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/></svg>Trail can’t be traced</span>
+            <span><svg width="40" height="12" aria-hidden="true"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--line-rest)" stroke-width="2.5" stroke-dasharray="4 4"/></svg>Controls / oversees</span>
+            <span><svg width="40" height="12" aria-hidden="true"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--amber)" stroke-width="3.5"/></svg>Story route</span>
+          </figcaption>
+        </figure>
+        <div class="info" id="xp-info"></div>
+      </div>
+      <aside class="side">
+        <div class="side-card" id="xp-card"></div>
+        <div class="detail" id="xp-detail" aria-live="polite"></div>
+      </aside>
+    </div>
+    <div id="xp-stories"></div>
+  </section>
+
+  <!-- FULL MAP -->
+  <section id="map" aria-labelledby="map-h">
+    <p class="eyebrow">Full map</p>
+    <h2 id="map-h">The whole ecosystem, one view.</h2>
+    <p class="intro">Thirteen households, thirteen answers. Pick what a household would say, then step back one stop at a time until you reach the origin, or the point where the records run out. Every story shares one map, so you can see where pathways cross, share a stop, and split apart.</p>
+
+    <div class="tracer">
+      <div class="panel">
+        <div class="choose">
+          <p class="panel-label" id="pick-label">What the household says</p>
+          <div class="picker" role="group" aria-labelledby="pick-label" id="picker"></div>
+          <div class="viewtoggle" role="group" aria-label="Map view">
+            <button type="button" id="v-full" aria-pressed="true">Full journey</button>
+            <button type="button" id="v-seen" aria-pressed="false">What Maria saw</button>
+          </div>
+        </div>
+        <div class="controls" id="controls">
+          <button type="button" class="btn" id="b-back">Trace back one stop</button>
+          <button type="button" class="btn secondary" id="b-fwd">Forward one stop</button>
+          <button type="button" class="btn secondary" id="b-play">Play the journey</button>
+        </div>
+        <div class="tcard" id="tcard" aria-live="polite"></div>
+      </div>
+
+      <figure class="mapwrap">
+        <div class="scroller" id="tscroller">
+          <svg id="tmap" viewBox="0 0 1000 1190" role="group" aria-label="Ecosystem map. Columns show who produced, moved or placed the puppy, and the household. A dashed line separates stops outside Florida from stops in Florida."></svg>
+        </div>
+        <figcaption class="legend">
+          <span><svg width="34" height="10" aria-hidden="true"><line x1="3" y1="5" x2="31" y2="5" stroke="var(--line-rest)" stroke-width="6" stroke-linecap="round"/></svg>Documented: records link these stops</span>
+          <span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--line-rest)" stroke-width="6" stroke-dasharray="12 9"/></svg>Partial or informal record</span>
+          <span><svg width="34" height="10" aria-hidden="true"><line x1="3" y1="5" x2="31" y2="5" stroke="var(--line-rest)" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 11"/></svg>Trail lost</span>
+          <span><svg width="16" height="16" aria-hidden="true"><path d="M4,2 h5.5 l2.5,2.5 v9.5 h-8 z" fill="none" stroke="var(--brand-mid)" stroke-width="1.4" stroke-linejoin="round"/></svg>Stop that creates a record</span>
+          <span><svg width="14" height="24" aria-hidden="true"><rect x="2" y="2" width="10" height="20" rx="5" fill="var(--panel)" stroke="var(--brand-mid)" stroke-width="2"/></svg>Shared stop</span>
+          <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="var(--brand)"/></svg>Household</span>
+          <span class="note">Every line is the same weight on purpose. Puppy volumes by pathway haven’t been measured yet. Once they are, line weight can show them.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section id="findings" aria-labelledby="fd-h">
+    <p class="eyebrow">Answers to the core questions</p>
+    <h2 id="fd-h">Where information is abundant, and where it disappears.</h2>
+    <p class="intro">Information is abundant when multiple parts of the pathway can be identified and verified. It is limited when key parts are missing, private, self-reported, or can’t be verified. Tiers are relative and qualitative; select one to open its pathway.</p>
+    <div class="spectrum reveal">
+      <div class="tiers" id="spec"></div>
+      <div class="spec-bar"></div>
+      <div class="spec-ends"><span>← Information limited</span><span>Information abundant →</span></div>
+      <div class="ab">
+        <div class="hi"><h4>Most abundant</h4><p>Multiple parts of the pathway can be identified and verified.</p><ul><li>Pet stores</li><li>Online marketplaces</li><li>Shelter and rescue records</li><li>USDA-licensed facilities</li><li>Breeder pages</li></ul></div>
+        <div class="lo"><h4>Limited</h4><p>Key parts are missing, private, self-reported, or unverifiable.</p><ul><li>Community breeders</li><li>Private rehoming</li><li>Puppy flippers</li><li>Closed social media groups</li><li>Unknown transfer sources</li></ul></div>
+      </div>
+    </div>
+    <div class="qgrid">
+      <div class="qcard reveal"><h4>How are people getting puppies?</h4><p>The pathways people use to find, acquire, or receive a puppy.</p><ul><li>Direct from breeders</li><li>Pet stores</li><li>Online platforms</li><li>Social media</li><li>Word of mouth</li><li>Shelters and rescues</li><li>Rehoming</li><li>Friend, family, neighbor</li><li>Dog show or breeder network</li><li>Puppy flippers</li><li>Research facility adoption</li><li>Breeders selling to rescues that adopt out</li><li>Found or stolen dogs</li></ul></div>
+      <div class="qcard reveal"><h4>How do puppies move?</h4><p>How a puppy physically moves from its original source to the final consumer.</p><ul><li>Direct pickup from breeder</li><li>Ground transportation</li><li>Flight nanny</li><li>Brokers</li><li>Pet stores</li><li>Shelter or rescue transfers</li><li>Foster homes</li><li>Guardian homes</li><li>Training facilities</li><li>Rehoming</li></ul></div>
+      <div class="qcard reveal"><h4>Who are breeders selling to?</h4><p>The people, businesses, and organizations that receive puppies directly from breeders.</p><ul><li>Family households</li><li>Other breeders</li><li>Brokers</li><li>Pet stores</li><li>Training facilities or organizations</li><li>Service or working dog programs</li><li>Government agencies</li><li>Show or sport participants</li></ul></div>
+      <div class="qcard reveal"><h4>What triggers a puppy’s journey?</h4><p>The event or decision that starts the pathway to a new owner.</p><ul><li>Person decides they want a puppy</li><li>Breeder advertises an available litter</li><li>Friend or neighbor offers a puppy</li><li>Pet store receives puppies for sale</li><li>Puppy surrendered to shelter or rescue</li><li>Current owner rehomes</li></ul></div>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section id="next" aria-labelledby="nx-h">
+    <p class="eyebrow">Going beyond the ecosystem map</p>
+    <h2 id="nx-h">From map to measurement.</h2>
+    <div class="road4">
+      <div class="nx reveal"><div class="n">01</div><h4>Validate &amp; identify</h4><p>Review the pathways with breeders, shelters, rescues, pet stores, veterinarians, animal control, and other local partners to confirm what is accurate and find where the original source is still hard to trace.</p></div>
+      <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+      <div class="nx reveal"><div class="n">02</div><h4>Data source inventory</h4><p>List what information can be collected from permits, USDA records, shelters, health certificates, online marketplaces, social media, and interviews.</p></div>
+      <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+      <div class="nx reveal"><div class="n">03</div><h4>Measuring</h4><p>Once pathways are validated, estimate how many puppies may move through each part of the Tampa Bay ecosystem.</p></div>
+      <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
+      <div class="nx reveal"><div class="n">04</div><h4>Create a roadmap</h4><p>Build an easy-to-follow roadmap for mapping ecosystems in other communities, gathering more accurate information on puppy movement across the nation.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Tampa Bay Puppy Ecosystem, 2026. Stories and regulatory details are as described in the ecosystem map. Household figures: Economic Impact of the Florida Pet Sector.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+const NS = "http://www.w3.org/2000/svg";
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+
+/* ================= DATA ================= */
+const LS = "Large-scale breeder", LSsub = "Amish or English · out of state";
+const PATHS = {
+ petstore:{
+  name:"Pet store", tag:"Large-scale breeder → Pet store → Consumer",
+  summary:"The consumer may only see the pet store. To find the puppy’s origin, we must trace the pathway beyond the store.",
+  info:4, infoLabel:"Abundant",
+  infoText:["Information may be more abundant in the pet store pathway because transportation and sales can create additional records. These records can make it easier to trace a puppy back to its original breeder.","Pet stores in Pinellas County are also required to source puppies from qualifying USDA-licensed facilities. Researchers could compare records from the breeder, broker, transporter, pet store, health certificate, and USDA database to verify the puppy’s pathway."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   origin:{c:0,r:.5,t:LS,s:LSsub,k:"origin",n:"Large-scale Amish breeders and large-scale English breeders, both out of state. Puppies are typically born in a kennel system."},
+   broker:{c:1,r:0,t:"Broker",s:"Buys and resells",n:"A broker is a separate entity. They buy from the breeder and sell to the pet store. They do not usually sell directly to a consumer."},
+   trans:{c:1,r:1,t:"Transporter / flight nanny",s:"Third-party delivery",n:"Some breeders will not sell to a broker and sell directly to the pet store. A transporter is hired as a third party (especially for the Amish) to deliver puppies. Ground transport can carry more than two puppies. Flight nannies can carry two at most."},
+   store:{c:2,r:.5,t:"Pet store",s:"Pinellas County",n:"Puppies can be sold in pet stores in Pinellas County but not in Hillsborough. Pinellas pet stores are required to source puppies from qualifying USDA-licensed facilities."},
+   home:{c:3,r:.5,t:"Consumer",s:"“From a pet store.”",k:"home",n:"“I got a puppy from a pet store.” The consumer may only see the pet store."}
+  },
+  edges:[["origin","broker"],["origin","trans"],["broker","trans"],["broker","store"],["trans","store"],["store","home"]],
+  routes:[{label:"Play Milo’s journey",story:"milo",path:["origin","broker","trans","store","home"]}]
+ },
+ online:{
+  name:"Online & direct", tag:"Large-scale (Amish & English, out of state) → Direct to consumer, no pet store",
+  summary:"Here we introduce a new actor: large-scale breeders use online puppy sale platforms to move puppies.",
+  info:3, infoLabel:"Abundant, with gaps",
+  infoText:["Information may be more abundant in this pathway because interstate transportation can require additional records, and Florida requires a health certificate for puppies offered for sale. These records can help a researcher trace the puppy back to its original source.","However, part of the pathway may still be difficult to verify. Online puppy sale platforms may not share transaction data with outside researchers, and some prohibit data scraping. This can leave gaps in the flow even when other records are available."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   origin:{c:0,r:1,t:LS,s:LSsub,k:"origin",n:"Large-scale Amish and English breeders, out of state. Large-scale in-state breeders can follow the same path, with the option of connecting organically without any web service."},
+   platform:{c:1,r:0,t:"Online puppy sale platform",s:"Marketplace listing",n:"A new actor in the ecosystem. Large-scale breeders use online puppy sale platforms to move puppies."},
+   site:{c:1,r:1,t:"Breeder’s website",s:"Direct listing",n:"Amish and English breeders can also use local advertisements, newspaper classifieds, and roadside signs, though those don’t reach an out-of-state consumer."},
+   trans:{c:1,r:2,t:"Transporter / flight nanny",s:"Paid by consumer or breeder",n:"Hired as a third party (especially for the Amish). The consumer can pay the transporter directly, or pay the breeder an additional fee to arrange it. Ground transport: more than two puppies. Flight nannies: two at most."},
+   direct:{c:2,r:.5,t:"Consumer buys direct",s:"Fly in or drive to pick up",n:"A consumer could fly to the breeder’s state and buy directly, often meeting at a designated pick-up area. Anecdote: while visiting Iowa for the breeder tour of Amish facilities, Janel spoke with a hotel employee near the airport who speaks with one or two people a week who fly in to buy a puppy and fly out the next day. For in-state breeders, buying direct can mean a brief drive, or the breeder meeting the consumer at home."},
+   home:{c:3,r:1,t:"Consumer",s:"“From a breeder or online.”",k:"home",n:"“I got a puppy from a breeder or online.”"}
+  },
+  edges:[["origin","platform"],["origin","site"],["platform","trans"],["site","trans"],["platform","direct"],["site","direct"],["direct","home"],["trans","home"]],
+  routes:[{label:"Play Jimmy’s journey",story:"jimmy",path:["origin","platform","trans","home"]}]
+ },
+ guardian:{
+  name:"Guardian homes", tag:"Breeder program → Guardian home → Consumer",
+  summary:"Some breeders use guardian homes instead of keeping all breeding dogs at one kennel. This lets a breeder manage a larger program without the overhead of a kennel building, so the birth origin looks different.",
+  info:3, infoLabel:"Depends on the program",
+  infoText:["Information may be more abundant in this pathway, but it depends on how the breeder manages the program. Most breeders require guardian homes to sign a contract or agreement. Each program can set different responsibilities for the guardian home, which may create additional records about ownership, breeding, veterinary care, and placement.","A breeder can remain exempt from USDA licensing if all regulated pet sales are completed through qualifying in-person, sight-seen transactions. If the breeder sells puppies sight unseen, USDA licensing may be required unless another exemption applies. USDA rules do not consider a person exempt just because the breeding females are located in different homes."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   program:{c:0,r:0,t:"Large-scale breeder",s:"Controls the breeding program",k:"origin",n:"The breeder’s program is the puppy’s breeding source. This creates an important distinction between who controls the breeding program and where the puppy is physically born and raised."},
+   gh:{c:0,r:1.6,t:"Guardian home",s:"Where the puppy is born",k:"origin",n:"The puppy is born and raised in a person’s home, still under the larger breeder program. Guardians cannot complete sales because they do not have legal rights over the puppies."},
+   site:{c:1,r:0,t:"Breeder’s website",s:"Program listing",n:"Puppies are marketed by the breeder program, not by the guardian home."},
+   platform:{c:1,r:1,t:"Online puppy sale platform",s:"Marketplace listing",n:"The program can also list puppies on online puppy sale platforms."},
+   trans:{c:1,r:2,t:"Transporter / flight nanny",s:"Third-party delivery",n:"Used when the buyer doesn’t pick up in person."},
+   direct:{c:2,r:.6,t:"Consumer buys direct",s:"From the program",n:"A consumer could not buy directly from the guardian home. Buying directly means buying from the breeder program, not necessarily from where the puppy was born and raised."},
+   home:{c:3,r:1,t:"Consumer",s:"“From a breeder or online.”",k:"home",n:"“I got a puppy from a breeder or online.”"}
+  },
+  edges:[["program","gh","ctrl"],["gh","site"],["gh","platform"],["site","direct"],["platform","trans"],["site","trans"],["direct","home"],["trans","home"]],
+  routes:[{label:"Play a guardian-home route",path:["gh","site","direct","home"]}]
+ },
+ small:{
+  name:"Small-scale", tag:"Small-scale breeder (in-state & out-of-state) → Consumer",
+  summary:"Here we introduce a new mechanism: consumers hear through conversations and referrals which breeder to buy from.",
+  info:3, infoLabel:"Depends on the breeder",
+  infoText:["Information may be more abundant in this pathway, but it depends on how the breeder operates. Many breeders use contracts or purchase agreements with buyers. Florida law also requires a health certificate for each puppy offered for sale. Online puppy marketplaces may hold additional transaction or breeder information, but access to that information can vary."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   origin:{c:0,r:1.5,t:"Small-scale breeder",s:"Born in the home",k:"origin",n:"Small-scale breeders, in-state and out-of-state. Puppies are born in the home."},
+   site:{c:1,r:0,t:"Breeder’s website",s:"Direct listing",n:"Consumers see a puppy on the breeder’s website or an advertisement."},
+   platform:{c:1,r:1,t:"Online puppy sale platform",s:"Marketplace listing",n:"Online marketplaces may hold additional transaction or breeder information."},
+   wom:{c:1,r:2,t:"Word of mouth / referral",s:"Conversations & referrals",n:"Consumers hear through conversations and referrals which breeder to buy from. Word of mouth can be used in every category, but anecdotally it is prominent here."},
+   trans:{c:1,r:3,t:"Transporter / flight nanny",s:"Third-party delivery",n:"Used when the buyer doesn’t pick up in person."},
+   direct:{c:2,r:1,t:"Consumer buys direct",s:"Fly in, drive, or local",n:"Buying direct can mean flying to pick up, after seeing the puppy on the breeder’s website or an ad. The breeder can also be local."},
+   home:{c:3,r:1.5,t:"Consumer",s:"“From a breeder or online.”",k:"home",n:"“I got a puppy from a breeder or online.”"}
+  },
+  edges:[["origin","site"],["origin","platform"],["origin","wom"],["site","direct"],["platform","direct"],["wom","direct"],["platform","trans"],["site","trans"],["direct","home"],["trans","home"]],
+  routes:[{label:"Play Allie’s journey",story:"allie",path:["origin","wom","direct","home"]}]
+ },
+ niche:{
+  name:"Niche", tag:"Niche breeder (in-state & out-of-state) → Consumer",
+  summary:"Some niche breeders breed for particular jobs. Consumers range from families to breeders, show and sport homes, and government agencies.",
+  info:4, infoLabel:"Very abundant",
+  infoText:["Information is very abundant in this category. Breeders in this group typically take a lot of pride in showing lineage and the shows and competitions they’ve won. Preservation breeders in this category want people to see exactly where their puppy is from.","Additionally, puppies sold to be working dogs are typically bought by government agencies or organizations that train service dogs."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   origin:{c:0,r:2,t:"Niche breeder",s:"Born at home or in a kennel",k:"origin",n:"Niche breeders, in-state and out-of-state. Some breed for particular jobs."},
+   site:{c:1,r:0,t:"Breeder’s website",s:"Lineage & titles",n:"Niche breeders often showcase lineage and competition results."},
+   platform:{c:1,r:1,t:"Online puppy sale site",s:"Marketplace listing",n:"Some niche breeders also list on online puppy sale sites."},
+   wom:{c:1,r:2,t:"Word of mouth / referral",s:"Breed clubs & associations",n:"Breed associations and other breeders often connect buyers with breeders."},
+   trans:{c:1,r:3,t:"Flight nanny / transporter",s:"Mostly ground transport",n:"A transporter is different in this group. Niche breeders do not sell in large quantities, so “transporter” refers more to ground transportation. A flight nanny is the same."},
+   foster:{c:1,r:4,t:"Foster home / training facility",s:"Working-dog track",n:"The puppy is raised in a foster home, then goes to a training facility to learn to do its job."},
+   direct:{c:2,r:1.5,t:"Consumer buys direct",s:"Family, breeding, show, sport",n:"A direct-buy consumer can be someone wanting a family dog, or, more often than not, someone buying a dog for their breeding program or for show or sport."},
+   home:{c:3,r:2,t:"Consumer",s:"Family, agency, or handler",k:"home",n:"“Consumer” is used loosely here. Sometimes it is a government agency, and the dog lives with its handler. After training, a dog can be integrated into a family as a service dog."}
+  },
+  edges:[["origin","site"],["origin","platform"],["origin","wom"],["origin","trans"],["origin","foster"],["site","direct"],["platform","direct"],["wom","direct"],["trans","home"],["foster","home"],["direct","home"]],
+  routes:[{label:"Play Jody’s journey",story:"jody",path:["origin","wom","direct","home"]}]
+ },
+ fashion:{
+  name:"Fashion", tag:"Fashion breeder (in-state & out-of-state) → Consumer",
+  summary:"Almost all fashion breeders rely heavily on social media to advertise their puppies, move their puppies, and gain notoriety.",
+  info:3, infoLabel:"Public, with private gaps",
+  infoText:["Information may be abundant in the fashion breeder pathway because many breeders use social media as a primary business tool. Public posts can show available litters, prices, breeding dogs, bloodlines, show participation, customer relationships, and transportation options.","However, important parts of the pathway may still be difficult to verify. Sales often move from public posts into direct messages, phone calls, or private groups. This makes it harder to confirm the full transaction, identify all parties involved, or trace the puppy back through each touchpoint."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   origin:{c:0,r:1,t:"Fashion breeder",s:"Born in home or kennel",k:"origin",n:"Fashion breeders, in-state and out-of-state. Puppies are born in the breeder’s home or kennel."},
+   social:{c:1,r:0,t:"Social media",s:"DMs, posts, followers",n:"People contact breeders through direct message on the platform, or by the email or phone listed on their social channels."},
+   shows:{c:1,r:1,t:"Dog shows",s:"Breed-specific events",n:"There are dog shows specific to the breed (Bullies, Gorilla, Frenchies) that are not like traditional dog shows. These shows do not always follow AKC standards."},
+   trans:{c:1,r:2,t:"Flight nanny / transporter",s:"Third-party delivery",n:"Used when the breeder doesn’t deliver or the buyer doesn’t pick up."},
+   direct:{c:2,r:.5,t:"Consumer buys direct",s:"Pickup or hand delivery",n:"Some fashion breeders hand-deliver to build relationships with buyers, especially buyers who plan to breed."},
+   home:{c:3,r:1,t:"Consumer",s:"Family pet or breeding rights",k:"home",n:"Price can depend on whether the buyer wants a family pet or breeding rights."}
+  },
+  edges:[["origin","social"],["origin","shows"],["shows","social"],["social","direct"],["shows","direct"],["social","trans"],["direct","home"],["trans","home"]],
+  routes:[{label:"Play Jordan’s journey",story:"jordan",path:["origin","shows","social","direct","home"]}]
+ },
+ community:{
+  name:"Community", tag:"Community breeder → Consumer or Shelter",
+  summary:"Intentional or unintentional, community breeders either give away or sell puppies from their litter.",
+  info:1, infoLabel:"Limited",
+  infoText:["Information may be limited in the community breeder pathway because many placements happen through friends, family, neighbors, or other informal networks. There may be no website, business name, marketplace listing, or formal sales record to help trace the puppy’s origin.","Some information may still exist through health certificates, veterinary records, shelter intake records, or direct interviews. However, the pathway can become difficult to verify when puppies are given away, sold informally, or moved through word-of-mouth networks."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   intent:{c:0,r:0,t:"Intentional",s:"Community breeder",k:"origin",n:"They purposefully let their dog get pregnant. They might want to keep a puppy or give puppies to friends and family. Some community breeders have litters from time to time and sell them."},
+   unint:{c:0,r:2,t:"Unintentional",s:"Community breeder",k:"origin",n:"Their dog accidentally got pregnant and gave birth to a litter of puppies."},
+   gives:{c:1,r:0,t:"Gives away",s:"No sale",n:"Puppies placed with friends, family, and neighbors, often with no record."},
+   sells:{c:1,r:1,t:"Sells",s:"Informal sale",n:"Puppies sold informally, often without a website, business name, or listing."},
+   shelter:{c:2,r:2,t:"Shelter / rescue",s:"Surrender",n:"Any breeder category can give directly to a shelter or rescue, but anecdotally it is more likely a community breeder."},
+   home:{c:3,r:1,t:"Consumer",s:"Friend, family, neighbor, adopter",k:"home",n:"The household may know the breeder personally, or only know the shelter."}
+  },
+  edges:[["intent","gives"],["intent","sells"],["unint","gives"],["unint","sells"],["intent","shelter"],["unint","shelter"],["gives","home"],["sells","home"],["shelter","home"]],
+  routes:[{label:"Play Marcus’s litter",story:"marcus",path:["unint","gives","home"]},{label:"…and the puppies he surrendered",path:["unint","shelter","home"]}]
+ },
+ shelter:{
+  name:"Shelter & rescue", tag:"Any source → Shelter or rescue → Adopting family",
+  summary:"Puppies reach a shelter by surrender, stray pickup, good samaritans, or transfer. For some, the shelter is the first documented touchpoint.",
+  info:2, infoLabel:"Varies",
+  infoText:["Information can vary in the shelter and rescue pathway. Some organizations collect detailed intake records that identify the previous owner, transfer partner, surrender reason, and known history of the puppy. These records can make it easier to trace the pathway backward.","However, information can become limited when a puppy enters as a stray, is transferred multiple times, or arrives without reliable records. In these cases, the shelter or rescue may be the first clearly documented touchpoint, while the original breeding source remains unknown.","Dogs from hoarding cases go through shelters too, so they follow this same pathway."],
+  cols:["Origin","First stop","Shelter system","Household"],
+  nodes:{
+   source:{c:0,r:0,t:"Original source",s:"Can be every type of breeder",k:"origin",n:"The original source can be every type of breeder."},
+   unknown:{c:0,r:2,t:"Unknown origin",s:"Stray or found",k:"origin unknown",n:"This is not connected to an original source by lines. We know the puppy came from somewhere; however, there is no definitive way to determine who that original source is."},
+   initial:{c:1,r:0,t:"Initial home",s:"Sold, given, or found",n:"The puppy was sold, given, or found from any type of breeder, then surrendered."},
+   aco:{c:1,r:1.5,t:"ACO pickup",s:"Animal control",n:"Animal control officers pick up stray puppies. The pickup location may be noted; who bred the puppy is not."},
+   samaritan:{c:1,r:2.6,t:"Good samaritan",s:"Finder brings puppy in",n:"A member of the public finds a puppy and brings it to a shelter or rescue."},
+   other:{c:2,r:1.6,t:"Other shelter / rescue",s:"Transfer partner",n:"Puppies are often transferred between organizations. Each transfer can add or lose records."},
+   shelter:{c:2,r:.3,t:"Shelter / rescue",s:"Intake & adoption",n:"Surrender to shelter or rescue. Intake records may identify the previous owner, transfer partner, surrender reason, and known history."},
+   home:{c:3,r:.3,t:"Consumer",s:"Family adopts puppy",k:"home",n:"“I adopted my puppy from the shelter.”"}
+  },
+  edges:[["source","initial"],["initial","shelter"],["unknown","aco","lost"],["unknown","samaritan","lost"],["aco","other"],["aco","shelter"],["samaritan","shelter"],["initial","other"],["other","shelter"],["shelter","home"]],
+  routes:[{label:"Play Jane’s puppy (unknown origin)",story:"jane",path:["unknown","aco","other","shelter","home"]},{label:"Play Susie’s puppy (known origin)",story:"susie",path:["source","initial","other","shelter","home"]}]
+ },
+ rehoming:{
+  name:"Rehoming", tag:"First home → Rehoming network → New home",
+  summary:"Rehoming networks are a separate part of the ecosystem because puppies can move through very different pathways after their first placement, and they connect back into shelters, rescues, breeders, and community networks.",
+  info:1, infoLabel:"Least abundant",
+  infoText:["Information is often least abundant in this pathway, which makes the puppy’s origin difficult to trace. A person may say they received the puppy from someone who is not a breeder, but that person may only be another point in the puppy’s journey, not the original source."],
+  cols:["Origin","First placement","Rehoming channel","Where it goes"],
+  nodes:{
+   source:{c:0,r:1,t:"Original source",s:"Can be every type of breeder",k:"origin",n:"The original source can be every type of breeder."},
+   initial:{c:1,r:1,t:"Initial home",s:"First placement",n:"The first placement after the puppy leaves the origin."},
+   social:{c:2,r:0,t:"Social media",s:"Facebook, Nextdoor, Craigslist…",n:"Facebook (personal or groups), Craigslist, Nextdoor, Instagram, other online classifieds, Reddit, and more."},
+   dc:{c:2,r:1,t:"Direct connect",s:"Family, friends, coworkers",n:"Family, friends, neighbors, and coworkers."},
+   biz:{c:2,r:2,t:"Business",s:"Groomer, vet, boarding…",n:"Groomers, vet offices, boarding, pet stores, and pet sitters."},
+   newhome:{c:3,r:0,t:"New home",s:"Second household",k:"home",n:"The new household may only know the previous owner."},
+   shelter:{c:3,r:1,t:"Shelter / rescue",s:"Re-enters shelter system",n:"Rehomed puppies can enter the shelter and rescue pathway."},
+   ret:{c:3,r:2,t:"Return to breeder",s:"Back to the source",n:"Some puppies go back to the breeder they came from."}
+  },
+  edges:[["source","initial"],["initial","social"],["initial","dc"],["initial","biz"],["social","newhome"],["dc","newhome"],["biz","newhome"],["initial","shelter"],["initial","ret"]],
+  routes:[{label:"Play Hunter’s journey",story:"kent",path:["source","initial","social","newhome"]}]
+ },
+ flipper:{ isNew:true,
+  name:"Puppy flipper", tag:"Any bucket → Flipper → Consumer",
+  summary:"Flippers don’t breed. They buy puppies cheaply and resell them at a markup. Like a broker, they’re an intermediary, but they can source from almost any bucket, and the household rarely learns where the puppy came from.",
+  info:1, infoLabel:"Limited",
+  infoText:["Information is limited because the flipper is the last stop the consumer can see. Whatever the flipper says about a puppy’s origin can’t be relied on, so the line back to the source effectively ends at the flipper.","The source buckets don’t change; the intermediary does. Flippers could buy from any bucket, but large-scale Amish and English breeders are probably not a main source, since they tend not to sell to individuals who come in."],
+  cols:["Produced","Where the flipper buys","Flipper resells","Household"],
+  nodes:{
+   community:{c:0,r:0,t:"Community breeder",s:"Accidental or intentional litter",k:"origin",n:"Litters listed cheaply online or given away are an easy source for a flipper."},
+   small:{c:0,r:1,t:"Small-scale or fashion breeder",s:"Puppy bought, then resold",k:"origin",n:"Puppies from smaller breeders can be bought and resold by a flipper."},
+   large:{c:0,r:2,t:"Pet store puppy",s:"Large-scale origin, rehomed",k:"origin",n:"Large-scale breeders are probably not a direct source, but their puppies can still reach a flipper: an owner who bought from a pet store and can’t keep the puppy may sell it cheaply."},
+   ads:{c:1,r:.4,t:"Craigslist & classifieds",s:"Puppies listed cheaply",n:"Flippers watch Craigslist and similar classifieds for puppies they can buy low."},
+   rehome:{c:1,r:1.6,t:"Owner rehoming",s:"Incl. pet store puppies",n:"People rehoming a puppy, including owners who bought from a pet store and couldn’t keep it, will often sell cheaply."},
+   flipper:{c:2,r:1,t:"Puppy flipper",s:"Buys low, resells high",n:"Flippers take puppies on purpose and resell them. They are not breeding. One flipper bought puppies off Craigslist or from people rehoming, then sold them for double."},
+   home:{c:3,r:1,t:"Consumer",s:"Origin unknown to them",k:"home",n:"The consumer usually can’t learn where the puppy came from. The line ends at the flipper."}
+  },
+  edges:[["community","ads"],["small","ads"],["small","rehome"],["large","rehome"],["ads","flipper"],["rehome","flipper"],["flipper","home","partial"]],
+  routes:[{label:"Play a flipped puppy",story:"flipper",path:["large","rehome","flipper","home"]},{label:"…or one bought off Craigslist",path:["community","ads","flipper","home"]}]
+ },
+ research:{ isNew:true,
+  name:"Research facility", tag:"Research facility → Shelter or direct adoption → Consumer",
+  summary:"Dogs bred for research, often beagles, can be adopted out when a facility closes or retires them. Most go through shelters, but some facilities adopt directly to the public. The source sits outside the original breeder buckets.",
+  info:0, infoLabel:"Not yet assessed",
+  infoText:["When a large beagle research facility was shut down, the dogs were sent to shelters and adopted out from there, so most of these dogs join the existing shelter pathway. A few went straight to people from the facility.","Some research facilities, such as a lab at Davis, adopt dogs directly to the public: an adoption, but not from a shelter. This pipeline is closing completely: in at least one state, new legislation bans breeding beagles for research and using them in research."],
+  cols:["Produced","Moved","Placed","Household"],
+  nodes:{
+   lab:{c:0,r:.5,t:"Research facility",s:"Often beagles",k:"origin",n:"Some research facilities breed and keep dogs, often beagles. This is a source outside the original breeder buckets."},
+   transfer:{c:1,r:0,t:"Sent to shelters",s:"Facility closure or release",n:"When a large beagle research facility was shut down, the dogs were sent to shelters rather than adopted out directly."},
+   shelter:{c:2,r:0,t:"Shelter adoption",s:"Joins the shelter pathway",n:"From here these dogs follow the shelter and rescue pathway."},
+   direct:{c:2,r:1,t:"Direct adoption",s:"From the facility",n:"Some labs, such as one at Davis, adopt directly to the public. In at least one state, new legislation bans breeding beagles for research and using them in research, so this pipeline is closing completely."},
+   home:{c:3,r:.5,t:"Consumer",s:"“From a research lab.”",k:"home",n:"The household may know the dog came from research, whether it was adopted from a shelter or directly."}
+  },
+  edges:[["lab","transfer"],["transfer","shelter"],["shelter","home"],["lab","direct"],["direct","home"]],
+  routes:[{label:"Play: beagles sent to shelters",path:["lab","transfer","shelter","home"]},{label:"Play: adopted straight from the lab",path:["lab","direct","home"]}]
+ },
+ rescueresale:{ isNew:true,
+  name:"Sale to rescue to adopt out", tag:"Breeder → Sold to a rescue → Adopted out",
+  summary:"Some rescues get puppies from breeders, whether they breed large numbers of puppies or only a few. Like puppy flippers, they pay a lower price, then set a higher “adoption fee.” To the world, they present as a traditional animal welfare organization that rescues dogs and puppies.",
+  info:1, infoLabel:"Limited",
+  infoText:["This has been confirmed from a few places. Because the organization presents as a traditional rescue, the household believes the puppy came out of a rescue situation, and the breeder behind it stays out of view."],
+  cols:["Produced","Marketed or moved","Placed","Household"],
+  nodes:{
+   breeder:{c:0,r:0,t:"Breeder",s:"Large-scale or small",k:"origin",n:"The puppy comes from a breeder. It can be someone who breeds larger numbers of puppies, or a smaller breeder."},
+   rescue:{c:1,r:0,t:"“Rescue” organization",s:"Buys puppies at a low price",n:"The rescue gets puppies from breeders at a lower price, much like a puppy flipper. It presents to the world as a traditional animal welfare organization that “rescues” dogs and puppies."},
+   adopt:{c:2,r:0,t:"Adopted out",s:"Higher “adoption fee”",n:"The puppy is placed with an “adoption fee” that is higher than what the rescue paid."},
+   home:{c:3,r:0,t:"Consumer",s:"“I adopted a rescue.”",k:"home",n:"The household believes the puppy was rescued."}
+  },
+  edges:[["breeder","rescue","lost"],["rescue","adopt"],["adopt","home"]],
+  routes:[{label:"Play the route",path:["breeder","rescue","adopt","home"]}]
+ },
+ found:{ isNew:true,
+  name:"Found or taken", tag:"Unknown → Found, stray, or stolen → Household",
+  summary:"Some dogs are found and kept, taken in as strays, or stolen. Some finders place puppies on their own, with only a vet office as a touch point. Either way, the original origin can be hard to trace.",
+  info:1, infoLabel:"Limited",
+  infoText:["You’ll never know whether a found dog was someone’s pet or was abandoned. With no origin and no intermediary, there isn’t much of a pathway to follow.","Someone might find a stray mom who has just given birth and decide to help, bringing her and the litter into their home. They may keep a puppy and find homes for the rest of the litter and the mom on their own. A vet office can be a touch point, but the dogs never go through a shelter or rescue.","Others find a stray or lost puppy, track down the owner, and learn the owner doesn’t want the puppy anymore. In both examples, the original origin can be hard to trace.","Stolen dogs are a pathway too: there has been a string of dog thefts."],
+  cols:["Produced","How the dog is taken in","Touch point or placement","Household"],
+  nodes:{
+   unknown:{c:0,r:1.5,t:"Unknown origin",s:"Someone’s pet, or abandoned",k:"origin unknown",n:"The dog could have been someone’s pet, or abandoned. There’s no way to tell."},
+   found:{c:1,r:0,t:"Found and kept",s:"Stray taken in directly",n:"Someone takes in a stray directly, without a shelter in between."},
+   litter:{c:1,r:1,t:"Found mom & litter",s:"Finder brings them home",n:"A finder comes across a stray mom who has given birth and decides to help, bringing her and the puppies into their home."},
+   owner:{c:1,r:2,t:"Lost puppy, owner found",s:"Owner doesn’t want it back",n:"Someone finds a stray or lost puppy and tracks down the owner, but the owner doesn’t want the puppy anymore."},
+   stolen:{c:1,r:3,t:"Stolen",s:"Dog theft",n:"There has been a string of dog thefts. A stolen dog is a pathway with no legitimate placement."},
+   vet:{c:2,r:.6,t:"Vet office",s:"Touch point, not a shelter",n:"A vet visit may be the only touch point that creates any record. The dogs never go through a shelter or rescue."},
+   private:{c:2,r:1.8,t:"Placed privately",s:"Finder finds homes",n:"The finder keeps a puppy and finds homes for the rest of the litter and the mom on their own, or keeps the puppy the owner gave up."},
+   home:{c:3,r:1.5,t:"Household",s:"Keeps the dog",k:"home",n:"In each of these examples, the original origin can be hard to trace."}
+  },
+  edges:[["unknown","found","lost"],["unknown","litter","lost"],["unknown","owner","partial"],["unknown","stolen","lost"],["found","home"],["litter","vet"],["litter","private"],["vet","home"],["private","home"],["owner","private"],["stolen","home"]],
+  routes:[{label:"Play: found and kept",path:["unknown","found","home"]},{label:"Play: a found mom and litter",path:["unknown","litter","vet","home"]},{label:"Play: owner doesn’t want it back",path:["unknown","owner","private","home"]}]
+ },
+ norights:{ isNew:true,
+  name:"Breeding without rights", tag:"Niche breeder → Pet-only buyer → Small-scale or community breeder",
+  summary:"Many breeders sell puppies without breeding rights, but some buyers breed anyway. They may not follow the breeding standards a niche breeder, or a small-scale breeder of that breed, would follow, so the work behind the lineage is lost.",
+  info:1, infoLabel:"Limited",
+  infoText:["Breeding without rights moves the buyer into another breeder bucket. They might become a small-scale breeder, or a community breeder; the niche-to-community example from the team’s discussion is one case. Either way, the niche breeder’s distinct lineage is lost.","That breaks the trace back to an original origin in terms of breeding lineage. The original breeder may hold the parent dog’s records, but the new litters sit outside that program and its standards."],
+  cols:["Original breeder","Buyer","New breeder bucket","Household"],
+  nodes:{
+   orig:{c:0,r:.5,t:"Niche breeder",s:"Sells pet-only",k:"origin",n:"The niche breeder sells the puppy without breeding rights, and carries a distinct lineage and breeding standards."},
+   buyer:{c:1,r:.5,t:"Pet-only buyer",s:"Breeds anyway",n:"The buyer breeds the dog despite having no breeding rights, and may not follow the breed’s standards."},
+   ss:{c:2,r:0,t:"Small-scale breeder",s:"New bucket, lineage lost",k:"origin",n:"The buyer may become a small-scale breeder. The niche breeder’s lineage and work are lost."},
+   cb:{c:2,r:1,t:"Community breeder",s:"New bucket, lineage lost",k:"origin",n:"Or they may become a community breeder, as in the example from the team’s discussion. Either way, the distinct lineage is lost."},
+   home:{c:3,r:.5,t:"Consumer",s:"Buys from the new breeder",k:"home",n:"The household sees a small-scale or community breeder, not the niche program the parent came from. The lineage can’t be traced back."}
+  },
+  edges:[["orig","buyer"],["buyer","ss"],["buyer","cb"],["ss","home","partial"],["cb","home","partial"]],
+  routes:[{label:"Play: community breeder",path:["orig","buyer","cb","home"]},{label:"Play: small-scale breeder",path:["orig","buyer","ss","home"]}]
+ }
+
+};
+const PORDER = ["petstore","online","guardian","small","niche","fashion","community","shelter","rehoming","flipper","research","rescueresale","found","norights"];
+
+const STORIES = {
+ milo:{title:"Pet store puppy purchase", who:"Maria & Milo",
+  steps:[["Milo is born in a commercial breeding facility outside Florida.","h"],["A broker buys Milo and several other puppies from the facility.","h"],["Milo and other puppies are transported to Florida.","h"],["Milo is delivered to a puppy store in Pinellas County.","h"],["Maria sees a “puppies for sale” sign on her way home.","s"],["She visits the store and meets a cream-colored puppy who looks just like her childhood dog.","s"],["Maria completes the paperwork and payment, then brings Milo home.","s"]],
+  text:["Maria has been thinking about getting a Pomeranian for months. A few months ago, Maria lost her mom, and growing up, her mom always had a Pomeranian. Maria remembered seeing a person spinning a sign that said “puppies for sale” on her drive home.","One Saturday, she decided to visit that pet store in Pinellas County. Right as she walked in, she saw a cream-colored puppy named Milo. Milo looked just like her childhood dog that her mother loved! Maria fell in love instantly. The store provided basic information about the puppy, like the cost and steps needed to purchase him. Maria completed the necessary steps and brought Milo home that same day.","From Maria’s perspective, Milo came from the pet store. But Milo’s journey started much earlier. Milo was born at a commercial breeding facility outside Florida. The breeder sold the puppy through a broker that works with this pet store. A transporter then moved Milo to Florida, where he arrived at the Pinellas County pet store and was offered for sale."],
+  moral:"Maria only interacted with the pet store. She may never meet the breeder, broker, or transporter who were part of Milo’s journey."},
+ jimmy:{title:"Large-scale direct buy", who:"Jimmy",
+  steps:[["Puppy is born in an alleged commercial breeding facility.","h"],["Breeder posts puppies on a puppy sale website.","h"],["Jimmy looks online for a small dog that can travel with him.","s"],["He finds a puppy website and buys a Miniature Schnauzer.","s"],["A flight nanny brings the puppy across the country.","s"],["The flight nanny meets Jimmy and hands over the puppy.","s"],["Jimmy brings his new travel companion home.","s"]],
+  text:["Jimmy was looking for a small dog that could travel with him. His job required frequent travel, and he wanted a companion who could comfortably fly with him. Knowing size would be important, he eventually decided on a Miniature Schnauzer.","He found a puppy-selling website where he could search for the breed. He read the breeder’s biography, which described a farm where the breeder raised puppies. The website also guaranteed that puppies sold through the site did not come from “puppy mills.” Feeling comfortable, Jimmy completed the purchase entirely through the website and paid for a flight nanny to deliver the puppy.","From Jimmy’s perspective, finding his puppy was a straightforward online experience. Behind that simple transaction were several people and systems: the breeder raised the puppy on a farm, the online marketplace connected Jimmy with the breeder and facilitated the sale, and a flight nanny transported the puppy across the country."],
+  moral:"Jimmy got the travel companion he wanted, while many of the connections that made that journey possible remained behind the scenes."},
+ allie:{title:"Small-scale puppy story", who:"Allie",
+  steps:[["Allie’s best friend breeds Chihuahuas on a small scale, inside her home.","s"],["A new litter is born and Allie falls for one puppy.","s"],["The breeder, who normally sells, gives Allie the puppy at no cost.","s"],["Allie gets veterinary records, but no pedigree or lineage paperwork.","s"],["Allie picks up the puppy at the breeder’s house.","s"]],
+  text:["Allie was not looking for a puppy. Her best friend bred Chihuahuas on a small scale and raised the dogs and puppies inside her home. When a new litter was born, Allie quickly fell in love with one puppy in particular.","Her friend normally sold the puppies, but this time she gave the puppy to Allie at no cost. The breeder selected dogs mainly based on size and color and did not maintain extensive genetic or family-lineage records.","Allie did not receive pedigree or breeder-lineage paperwork, but she did receive the puppy’s veterinary records from each visit."],
+  moral:"Because Allie personally knew the breeder, she knew where the puppy was born and raised, even though formal breeding records were limited."},
+ jody:{title:"Niche puppy story", who:"Jody",
+  steps:[["Jody researches a sled-dog breed for ski-joring and contacts its national association.","s"],["She drives 16+ hours to meet a first breeder with 12 dogs in the home.","s"],["She flies to meet a second breeder at a separate event.","s"],["The association connects her to a planned litter; she interviews and gives references.","s"],["A year later the puppy is born. Jody flies across the country to bring him home.","s"],["Today he’s a ski-joring and mushing dog.","s"]],
+  text:["Jody had been looking for a puppy to join her in ski-joring, a recreational sport that combines cross-country skiing with a dog pulling from the front. She researched a breed known for sled-dog sports and reached out to the breed’s national association, which explained she would need to meet several breeders before being considered.","After meeting Jody and learning about her plans, both breeders gave positive feedback to the association. The association then connected her with a breeder planning an upcoming litter. Jody completed an interview, provided references, and received recommendations from the two breeders she had already met.","From Jody’s perspective, getting her puppy involved a long process of relationships, travel, conversations, and recommendations, shaped by the breeder, a breed association, and other breeders who helped decide whether she was the right home."],
+  moral:"A very different pathway to puppy ownership: the relationship between buyer, breeders, and breed community begins long before a puppy is born."},
+ jordan:{title:"Fashion breeder story", who:"Jordan",
+  steps:[["Jordan sees a post for a car show that also features a Bully breed show.","s"],["He clicks a tagged breeder profile with a large following.","s"],["He DMs about an advertised puppy; the conversation moves to the phone.","s"],["He chooses breeding rights over pet-only pricing.","s"],["The breeder hand-delivers the puppy to Jordan’s home.","s"],["Jordan never visits the breeding facility.","h"]],
+  text:["Jordan wanted something he could build with his family, to teach his children responsibility and work ethic. He already followed social media creators who built custom cars, so a post about a car show featuring a Bully breed show caught his attention.","The breeder he found posted new litters, shared videos from breed-specific shows, talked openly about selling puppies as a full-time business, and shared how others could build a business in the same space. Jordan began to see the puppy as the start of something his family could grow.","The puppy was outside Tampa Bay but within driving distance. The breeder viewed hand delivery as an important part of building relationships with buyers who planned to breed. Jordan’s decision was based largely on the breeder’s social media presence, reputation, dogs, and involvement in the breed community."],
+  moral:"Social media can create interest, build trust, advertise puppies, connect buyers and breeders, and introduce new people to breeding, often outside traditional AKC systems."},
+ marcus:{title:"Community breeder story", who:"Marcus",
+  steps:[["Marcus means to spay his dog, but the cost is too much and low-cost clinics are booked for weeks.","s"],["His dog becomes pregnant.","s"],["A friend, a neighbor, and a family member each take a puppy.","s"],["He surrenders the remaining puppies to a local shelter.","s"]],
+  text:["Marcus never planned to have a litter of puppies. He had been meaning to get his dog spayed, but the cost was more than he could manage, and the low-cost clinics he called were booked for weeks. Before he could get an appointment, his dog became pregnant.","When the puppies were old enough, Marcus found homes for several through people he already knew. These placements happened through conversations and trust, not through a breeder website or formal sales process. He contacted a local shelter and surrendered the remaining puppies."],
+  moral:"Community breeding can begin without a plan or business goal, and one litter can move through several pathways at the same time."},
+ jane:{title:"Shelter story: unknown origin", who:"Jane",
+  steps:[["Origin unknown.","h"],["Puppy is listed as a stray at a rural Florida shelter.","t"],["Puppy is transferred to the Humane Society.","t"],["Jane stops by just to look, and a puppy catches her attention.","s"],["After a short application and fee, Jane adopts the same day.","s"]],
+  text:["Jane stopped by the Humane Society just to look. One puppy caught her attention right away, and within minutes she knew she wanted to take that puppy home. Staff explained that the puppy needed to be adopted that same day. After a short application, Jane paid the fee and the puppy went home with her.","Before leaving, Jane asked where the puppy had come from. The Humane Society explained that the puppy had been transferred from a more rural Florida shelter, where it had been listed as a stray."],
+  moral:"For Jane, the story began at the Humane Society. Because the puppy entered as a stray and then moved through a transfer, there is no clear way to identify who bred it or where it was born."},
+ susie:{title:"Shelter story: known origin", who:"Susie",
+  steps:[["An accidental litter: spay cost and clinic waits delay the owner.","h"],["Several puppies go to friends and neighbors.","h"],["The rest are surrendered to the local municipal shelter.","t"],["One puppy is transferred to the Humane Society.","t"],["Susie adopts her the same day.","s"]],
+  text:["Susie stopped by the Humane Society just to look. When she saw a group of puppies in the kennel area, one immediately caught her attention. After a short application, she paid the fee and took the puppy home that same day.","When Susie asked where the puppy came from, staff explained it had been transferred from the local municipal shelter. Unlike a stray intake, this puppy entered through an owner surrender, so more of its history was known: it came from an accidental litter whose owner couldn’t place every puppy."],
+  moral:"Same Humane Society, very different trail: the owner surrender record carries the history back to the origin."},
+ flipper:{title:"Puppy flipper story", who:"A friend of a friend",
+  steps:[["A puppy is bought from a pet store.","h"],["The owner can’t keep it and rehomes it cheaply.","h"],["A flipper buys the puppy.","h"],["The flipper resells it for double the price.","s"],["The buyer takes the puppy home, knowing only the flipper.","s"]],
+  text:["Janel heard this one first-hand. One of her friend’s close friends flipped puppies, and it ended their friendship: her friend thought it sounded shady.","The flipper bought puppies off Craigslist, or from people who were rehoming a puppy, such as owners who had bought from a pet store and couldn’t keep it. She paid little, then sold the puppy for double."],
+  moral:"The flipper isn’t breeding. They’re an intermediary, like a broker. But nothing ties the buyer back to the source."},
+ kent:{title:"Rehoming story", who:"Kent & Hunter",
+  steps:[["Kent, in Pinellas County, gets Hunter from a breeder elsewhere in Florida.","s"],["Hunter grows too large for Kent’s apartment and lifestyle.","s"],["Kent posts on Facebook; friends share and tag others.","s"],["Someone offers to take Hunter.","s"],["Kent shares vet records, but no longer has the breeder paperwork.","s"],["They meet in person to exchange ownership.","s"]],
+  text:["Kent lives in Pinellas County and got a puppy named Hunter from a breeder elsewhere in Florida. At first, Hunter seemed like a good fit, but he grew quickly and Kent realized he would become too large for his apartment and lifestyle.","Kent posted publicly on Facebook that Hunter needed a new home. Friends shared the post and helped spread the word. Eventually someone offered to take Hunter. Kent shared Hunter’s veterinary records, but no longer had the original paperwork from the breeder."],
+  moral:"Hunter’s new owner may only know Kent, one more point in the journey, not the original source."}
+};
+const VIS = {h:"Out of the household’s view", s:"Household saw this", t:"Household was told"};
+
+/* ================= GRAPH RENDERER ================= */
+const W = 196, NH = 54, COLX = [120, 382, 640, 884];
+function edgePath(a, b, A, B) {
+  if (a.c === b.c) { // vertical
+    const x = A.x;
+    if (B.y < A.y) { const y1 = A.y - NH/2, y2 = B.y + NH/2 + 9; return `M${x},${y1} C${x},${y1 - 24} ${x},${y2 + 24} ${x},${y2}`; }
+    const y1 = A.y + NH/2, y2 = B.y - NH/2 - 9;
+    return `M${x},${y1} C${x},${y1 + 24} ${x},${y2 - 24} ${x},${y2}`;
+  }
+  const x1 = A.x + W/2, x2 = B.x - W/2 - 9, dx = (x2 - x1);
+  return `M${x1},${A.y} C${x1 + dx*.55},${A.y} ${x2 - dx*.55},${B.y} ${x2},${B.y}`;
+}
+function wrap(text, max) {
+  const words = text.split(" "), lines = [""];
+  for (const w of words) {
+    const L = lines[lines.length-1];
+    if ((L + " " + w).trim().length > max && L) lines.push(w); else lines[lines.length-1] = (L + " " + w).trim();
+  }
+  return lines;
+}
+function buildGraph(svg, cfg) {
+  svg.innerHTML = "";
+  const rowH = cfg.rowH || 84, top = 76;
+  const maxR = Math.max(...Object.values(cfg.nodes).map(n => n.r));
+  const H = top + (maxR + 1) * rowH + (cfg.extraH || 0);
+  svg.setAttribute("viewBox", `0 0 1000 ${H}`);
+  const uid = "g" + Math.random().toString(36).slice(2,7);
+  const defs = el("defs", {}, svg);
+  const mk = (id, color) => { const m = el("marker", {id:uid+id, viewBox:"0 0 10 10", refX:"1", refY:"5", markerWidth:"9", markerHeight:"9", markerUnits:"userSpaceOnUse", orient:"auto"}, defs); el("path", {d:"M0,0 L10,5 L0,10 Z", fill:color}, m); };
+  mk("r", cfg.dark ? "#7D6CA6" : "var(--line-rest)"); mk("a", "var(--amber)");
+  cfg.cols.forEach((c, i) => {
+    const t = el("text", {x:COLX[i], y:26, "text-anchor":"middle", class:"colhead"}, svg); t.textContent = c;
+    el("rect", {x:COLX[i] - W/2, y:36, width:W, height:3, rx:1.5, class:"colbar"}, svg);
+  });
+  const P = {};
+  for (const id in cfg.nodes) { const n = cfg.nodes[id]; P[id] = {x:COLX[n.c], y:top + n.r * rowH + NH/2}; }
+  const eg = el("g", {}, svg), ng = el("g", {}, svg);
+  const edges = {};
+  cfg.edges.forEach(([a, b, style, tags]) => {
+    const na = cfg.nodes[a], nb = cfg.nodes[b];
+    const d = cfg.custom && cfg.custom[a+">"+b] ? cfg.custom[a+">"+b](P[a], P[b]) : edgePath(na, nb, P[a], P[b]);
+    const base = el("path", {d, class:"edge" + (style ? " " + style : ""), "marker-end":`url(#${uid}r)`}, eg);
+    const flow = style === "lost" ? null : el("path", {d, class:"edge-flow"}, eg);
+    edges[a+">"+b] = {base, flow, tags, a, b};
+  });
+  const nodes = {};
+  for (const id in cfg.nodes) {
+    const n = cfg.nodes[id], p = P[id];
+    const g = el("g", {class:"nd " + (n.k || ""), tabindex:"0", role:"button", "aria-label":`${n.t}. ${n.s}`}, ng);
+    el("rect", {x:p.x - W/2, y:p.y - NH/2, width:W, height:NH, rx:14}, g);
+    const tl = wrap(n.t, 24);
+    const t = el("text", {x:p.x, y:p.y - (tl.length > 1 ? 10 : 3), "text-anchor":"middle", class:"t"}, g);
+    tl.forEach((l, i) => { const ts = el("tspan", {x:p.x, dy:i ? 15 : 0}, t); ts.textContent = l; });
+    if (tl.length === 1) { const s = el("text", {x:p.x, y:p.y + 14, "text-anchor":"middle", class:"s"}, g); s.textContent = n.s; }
+    nodes[id] = g;
+  }
+  const marker = el("g", {class:"marker", "aria-hidden":"true", opacity:"0"}, svg);
+  el("circle", {r:13}, marker);
+  el("ellipse", {cx:0, cy:3, rx:4.4, ry:3.6, class:"paw"}, marker);
+  [[-4.8,-2.4],[-1.7,-5.3],[1.7,-5.3],[4.8,-2.4]].forEach(([x,y]) => el("circle", {cx:x, cy:y, r:1.8, class:"paw"}, marker));
+  return {svg, P, edges, nodes, marker, uid,
+    setMarker(x, y, show = true) { marker.setAttribute("transform", `translate(${x},${y})`); marker.setAttribute("opacity", show ? "1" : "0"); },
+    edgeOn(k, on) { const e = edges[k]; if (!e) return; e.base.classList.toggle("on", on); e.base.setAttribute("marker-end", `url(#${uid}${on ? "a" : "r"})`); if (e.flow) e.flow.classList.toggle("on", on); },
+    clear() { for (const k in edges) { this.edgeOn(k, false); edges[k].base.classList.remove("dim"); edges[k].flow && edges[k].flow.classList.remove("dim"); } for (const id in nodes) nodes[id].classList.remove("on","dim","sel"); }
+  };
+}
+function animateAlong(path, onFrame, ms) {
+  const L = path.getTotalLength();
+  const dur = reduce ? 0 : (ms || Math.max(650, Math.min(1500, L * 3)));
+  return new Promise(res => {
+    if (!dur) { const p = path.getPointAtLength(L); onFrame(p); res(); return; }
+    const t0 = performance.now();
+    (function f(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      onFrame(path.getPointAtLength(L * ease(t)));
+      t < 1 ? requestAnimationFrame(f) : res();
+    })(t0);
+  });
+}
+
+/* ================= EXPLORER ================= */
+const tabs = $("#tabs");
+let cur = null, G = null, playing = false, runId = 0;
+PORDER.forEach((k, i) => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.role = "tab"; b.id = "tab-" + k; b.dataset.k = k;
+  b.innerHTML = `<span class="k">${String(i+1).padStart(2,"0")}</span>${PATHS[k].name}${PATHS[k].isNew ? `<span class="new">New</span>` : ""}`;
+  b.addEventListener("click", () => selectPath(k));
+  tabs.appendChild(b);
+});
+function meter(n) { return `<div class="meter">${[1,2,3,4].map(i => `<i class="${i <= Math.ceil(n) ? "on" : ""}"></i>`).join("")}</div>`; }
+function showDetail(k, id) {
+  const p = PATHS[k], n = p.nodes[id];
+  $("#xp-detail").innerHTML = `<span class="role">${p.cols[n.c]}</span><h4>${n.t}</h4><p>${n.n}</p>`;
+}
+function selectPath(k, opts = {}) {
+  runId++; playing = false;
+  cur = k; const p = PATHS[k];
+  tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.k === k)));
+  const tb = $("#tab-" + k), tl = tabs; tl.scrollTo({left: tb.offsetLeft - tl.clientWidth/2 + tb.clientWidth/2, behavior: reduce ? "auto" : "smooth"});
+  G = buildGraph($("#xp-svg"), p);
+  for (const id in G.nodes) {
+    const g = G.nodes[id];
+    const pick = () => { if (playing) return; G.clear(); g.classList.add("sel"); for (const key in G.edges) { const e = G.edges[key]; if (e.a === id || e.b === id) G.edgeOn(key, true); } showDetail(k, id); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  }
+  $("#xp-card").innerHTML = `<p class="flowtag">${p.tag}</p><h3>${p.name}</h3><p>${p.summary}</p>
+    <div class="meter-l">Information <span>${p.infoLabel}</span></div>${meter(p.info)}
+    <div class="btns">${p.routes.map((r, i) => `<button type="button" class="btn${i ? " secondary" : ""}" data-r="${i}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,1 L11,6 L2,11 Z" fill="currentColor"/></svg>${r.label}</button>`).join("")}</div>`;
+  $("#xp-card").querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => play(+b.dataset.r)));
+  $("#xp-detail").innerHTML = `<p class="hint">Select any stop on the map to see who they are and what they do.</p>`;
+  $("#xp-info").innerHTML = `<div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5,2 h9 l4,4 v14 h-13 z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8,10 h7 M8,13.5 h7 M8,17 h4" stroke="#fff" stroke-width="1.6"/></svg></div><div><h4>Where the information is: ${p.infoLabel.toLowerCase()}</h4>${p.infoText.map(t => `<p>${t}</p>`).join("")}</div>`;
+  const ss = [...new Set(p.routes.map(r => r.story).filter(Boolean))];
+  $("#xp-stories").innerHTML = ss.map(s => storyHTML(s)).join("");
+  if (opts.scroll) $("#pathways").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  if (!opts.init) { try { history.replaceState(null, "", "#path-" + k); } catch(e) {} }
+}
+function storyHTML(id) {
+  const s = STORIES[id];
+  return `<article class="story" id="story-${id}"><div class="story-h"><div><p class="eyebrow" style="margin:0 0 4px">Story</p><h3>${s.title}</h3></div><span class="who">${s.who}</span></div>
+  <ol class="steps">${s.steps.map(([t, v], i) => `<li><div class="sc${v === "h" ? " hid" : ""}"><span class="n">${String(i+1).padStart(2,"0")}</span>${t}<span class="v">${VIS[v]}</span></div><div class="ar"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1,7 H14" stroke="var(--line-rest)" stroke-width="2"/><path d="M12,2 L19,7 L12,12 Z" fill="var(--amber)"/></svg></div></li>`).join("")}</ol>
+  <details><summary>Read the full story</summary>${s.text.map(t => `<p>${t}</p>`).join("")}</details>
+  <p class="moral">${s.moral}</p></article>`;
+}
+async function play(ri) {
+  const my = ++runId; playing = true;
+  const p = PATHS[cur], r = p.routes[ri];
+  $("#xp-card").querySelectorAll("[data-r]").forEach(b => b.disabled = true);
+  G.clear();
+  for (const id in G.nodes) if (!r.path.includes(id)) G.nodes[id].classList.add("dim");
+  for (const k in G.edges) { const e = G.edges[k]; if (!(r.path.includes(e.a) && r.path.includes(e.b) && r.path.indexOf(e.b) === r.path.indexOf(e.a) + 1)) { e.base.classList.add("dim"); e.flow && e.flow.classList.add("dim"); } }
+  const sc = $("#xp-scroller");
+  const scrollTo = id => { if (sc.scrollWidth <= sc.clientWidth + 2) return; const s = G.svg.getBoundingClientRect().width / 1000; sc.scrollTo({left: G.P[id].x * s - sc.clientWidth/2, behavior: reduce ? "auto" : "smooth"}); };
+  const st = r.story && document.querySelector(`#story-${r.story} .steps`);
+  if (st) st.classList.remove("lit");
+  { const f = G.edges[r.path[0] + ">" + r.path[1]].base.getPointAtLength(0); G.setMarker(f.x, f.y); }
+  G.nodes[r.path[0]].classList.add("on"); showDetail(cur, r.path[0]); scrollTo(r.path[0]);
+  await sleep(700);
+  for (let i = 0; i < r.path.length - 1; i++) {
+    if (my !== runId) return;
+    const key = r.path[i] + ">" + r.path[i+1];
+    G.edgeOn(key, true); scrollTo(r.path[i+1]);
+    await animateAlong(G.edges[key].base, pt => my === runId && G.setMarker(pt.x, pt.y));
+    if (my !== runId) return;
+    G.nodes[r.path[i+1]].classList.add("on"); showDetail(cur, r.path[i+1]);
+    await sleep(900);
+  }
+  if (my !== runId) return;
+  if (st) { st.classList.add("lit"); }
+  playing = false;
+  $("#xp-card").querySelectorAll("[data-r]").forEach(b => b.disabled = false);
+}
+
+/* ================= ORIGIN CHIPS ================= */
+const CATS = [["Large-scale Amish breeder","petstore"],["Small-scale breeder","small"],["Niche breeder","niche"],["Fashion breeder","fashion"],["Large-scale English breeder","online"],["International",null],["Community","community"],["Unknown or unidentified","shelter"],["Research facility","research","outOnly"]];
+function chips(box, local) {
+  CATS.forEach(([name, k, only]) => {
+    if (only === "outOnly" && local) return;
+    const none = !k || (local && name === "Large-scale Amish breeder");
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "chip" + (none ? " none" : "");
+    b.innerHTML = name + (none ? "" : ` <span class="go" aria-hidden="true">→</span>`);
+    if (local && name === "Large-scale Amish breeder") b.title = "None identified in Tampa Bay";
+    if (none) b.setAttribute("aria-disabled", "true");
+    else b.addEventListener("click", () => selectPath(k, {scroll:true}));
+    box.appendChild(b);
+  });
+}
+chips($("#chips-local"), true); chips($("#chips-out"), false);
+
+/* ================= FULL MAP: TRACER ================= */
+const T_ST = {
+  commercial:{x:110,y:110,title:"Commercial breeder",sub:"Out of state, kennel system",lab:"above",kind:"stop",rec:true},
+  farm:{x:110,y:190,title:"Farm breeder",sub:"Out of state, sells online",lab:"above",kind:"stop"},
+  niche:{x:110,y:265,title:"Niche breeder",sub:"Out of state, in the home",lab:"above",kind:"stop",rec:true},
+  broker:{x:330,y:110,title:"Broker",sub:"Buys and resells",lab:"above",kind:"stop",rec:true},
+  website:{x:330,y:190,title:"Puppy sale website",sub:"Online marketplace",lab:"above",kind:"stop",rec:true},
+  assoc:{x:330,y:265,title:"Breed association",sub:"Referrals and vetting",lab:"above",kind:"stop"},
+  transporter:{x:470,y:300,title:"Transporter",sub:"Into Florida",lab:"left",kind:"stop",rec:true},
+  flight:{x:585,y:235,title:"Flight nanny",sub:"Flies the puppy in",lab:"right",kind:"stop",rec:true},
+  petstore:{x:690,y:335,title:"Pet store",sub:"Pinellas County",lab:"above",kind:"stop",rec:true},
+  direct:{x:690,y:535,title:"Bought direct",sub:"From the breeder",lab:"above",kind:"interchange",ports:{a:{x:690,y:475},b:{x:690,y:535},c:{x:690,y:595}}},
+  fashion:{x:110,y:535,title:"Fashion breeder",sub:"Florida, a drive away",lab:"above",kind:"stop"},
+  small:{x:110,y:595,title:"Small-scale breeder",sub:"Raised in her home",lab:"above",kind:"stop"},
+  flbreeder:{x:110,y:670,title:"Florida breeder",sub:"Elsewhere in the state",lab:"above",kind:"stop"},
+  litter:{x:110,y:740,title:"Accidental litter",sub:"Community breeder",lab:"above",kind:"stop"},
+  unknown:{x:110,y:810,title:"Origin unknown",sub:"In or out of Florida",lab:"above",kind:"unknown"},
+  social:{x:330,y:535,title:"Social media",sub:"Posts, DMs, Bully shows",lab:"above",kind:"stop",rec:true},
+  referral:{x:330,y:595,title:"Word of mouth",sub:"A best friend",lab:"above",kind:"stop"},
+  kenthome:{x:330,y:670,title:"Kent’s apartment",sub:"Hunter’s first home",lab:"above",kind:"stop"},
+  stray:{x:330,y:810,title:"Found as a stray",sub:"Animal control or a finder",lab:"above",kind:"stop"},
+  rural:{x:485,y:810,title:"Rural shelter",sub:"Listed as a stray",lab:"above",kind:"stop",rec:true},
+  municipal:{x:450,y:880,title:"Municipal shelter",sub:"Owner surrender",lab:"above",kind:"stop",rec:true},
+  facebook:{x:690,y:670,title:"Facebook post",sub:"Shared by friends",lab:"above",kind:"stop"},
+  give:{x:690,y:740,title:"Given away",sub:"Friends and neighbors",lab:"above",kind:"stop"},
+  hs:{x:690,y:845,title:"Humane Society",sub:"Adoption",lab:"left",kind:"interchange",rec:true,ports:{a:{x:690,y:810},b:{x:690,y:880}}},
+  maria:{x:895,y:335,title:"Maria’s home",sub:"“From a pet store.”",lab:"above",kind:"home"},
+  jimmy:{x:895,y:395,title:"Jimmy’s home",sub:"“From a website.”",lab:"above",kind:"home"},
+  jody:{x:895,y:475,title:"Jody’s home",sub:"“From a breeder.”",lab:"above",kind:"home"},
+  jordan:{x:895,y:535,title:"Jordan’s home",sub:"“From a breeder I follow.”",lab:"above",kind:"home"},
+  allie:{x:895,y:595,title:"Allie’s home",sub:"“From my best friend.”",lab:"above",kind:"home"},
+  kentnew:{x:895,y:670,title:"Hunter’s new home",sub:"“From a Facebook post.”",lab:"above",kind:"home"},
+  friend:{x:895,y:740,title:"A friend’s home",sub:"“From a friend’s litter.”",lab:"above",kind:"home"},
+  jane:{x:895,y:810,title:"Jane’s home",sub:"“From the Humane Society.”",lab:"above",kind:"home"},
+  susie:{x:895,y:880,title:"Susie’s home",sub:"“From the Humane Society.”",lab:"above",kind:"home"},
+  anyb:{x:110,y:945,title:"Breeder, any bucket",sub:"Unknown to the buyer",lab:"above",kind:"unknown"},
+  rehomer:{x:330,y:945,title:"Rehoming owner",sub:"Can’t keep the puppy",lab:"above",kind:"stop"},
+  flipper:{x:485,y:945,title:"Puppy flipper",sub:"Buys low",lab:"above",kind:"stop"},
+  resold:{x:690,y:945,title:"Resold for double",sub:"Online or classifieds",lab:"above",kind:"stop"},
+  buyer:{x:895,y:945,title:"The buyer’s home",sub:"“From a seller online.”",lab:"above",kind:"home"},
+  research:{x:110,y:1010,title:"Research facility",sub:"Often beagles",lab:"above",kind:"stop"},
+  labdirect:{x:690,y:1010,title:"Direct adoption",sub:"From the facility",lab:"above",kind:"stop"},
+  labhome:{x:895,y:1010,title:"A lab beagle’s home",sub:"“From a research lab.”",lab:"above",kind:"home"},
+  rbreeder:{x:110,y:1075,title:"Breeder, any bucket",sub:"Hidden from the adopter",lab:"above",kind:"unknown"},
+  smallrescue:{x:330,y:1075,title:"“Rescue” organization",sub:"Buys from breeders",lab:"above",kind:"stop"},
+  asrescue:{x:690,y:1075,title:"Adopted out",sub:"Higher “adoption fee”",lab:"above",kind:"stop",rec:true},
+  rhome:{x:895,y:1075,title:"The adopter’s home",sub:"“I adopted a rescue.”",lab:"above",kind:"home"},
+  foundst:{x:330,y:1140,title:"Found or taken",sub:"Stray kept, or stolen",lab:"above",kind:"stop"},
+  fhome:{x:895,y:1140,title:"The finder’s home",sub:"“I found him.”",lab:"above",kind:"home"}
+};
+const HOME_STEP = (title, body) => ({role:"Household", title, body, records:[], vis:null});
+const T_STORIES = {
+  milo:{person:"Maria", poss:"Maria’s", choice:"“I got him from a pet store.”", who:"Maria and Milo", pw:"petstore",
+    path:["commercial","broker","transporter","petstore","maria"],
+    segs:[{s:"doc"},{s:"doc",mode:"hv"},{s:"doc",mode:"vh"},{s:"doc"}],
+    seen:["petstore","maria"],
+    seenNote:"Maria dealt only with the pet store. The transporter, the broker and the breeding facility were all out of her view.",
+    steps:{
+      commercial:{role:"Produced", title:"Commercial breeding facility, out of state", body:"Milo was born in a kennel system outside Florida. On this pathway, origins are large-scale Amish and large-scale English breeders. No Amish breeders were identified in Tampa Bay itself.", records:["USDA license and inspection records"], vis:"hidden"},
+      broker:{role:"Marketed or moved", title:"Broker", body:"A broker bought Milo and several other puppies from the facility and supplies this pet store. Brokers are separate businesses that do not usually sell to consumers directly.", records:["Purchase records between breeder, broker and store"], vis:"hidden"},
+      transporter:{role:"Marketed or moved", title:"Transporter", body:"A transporter moved Milo and other puppies into Florida. Ground transport can carry more than two puppies at once. A flight nanny carries two at most.", records:["Interstate transport records"], vis:"hidden"},
+      petstore:{role:"Placed", title:"Pet store, Pinellas County", body:"The store gave Maria the price and the steps to buy. Puppies can be sold in Pinellas County pet stores, but not in Hillsborough County.", records:["Florida health certificate for each puppy offered for sale","Sale paperwork","Sourcing from qualifying USDA-licensed facilities"], vis:"saw"},
+      maria:HOME_STEP("Maria’s home","Maria had wanted a Pomeranian like the ones her mother always kept. She saw a “puppies for sale” sign on her drive home, visited the store that Saturday, and brought Milo home the same day.")
+    },
+    verdict:{kind:"found", text:"Trail reaches the origin. Records at each stop can be compared to verify the pathway: breeder, broker, transporter, store, health certificate and the USDA database."}},
+  jimmy:{person:"Jimmy", poss:"Jimmy’s", choice:"“I bought him from a website.”", who:"Jimmy’s Miniature Schnauzer", pw:"online",
+    path:["farm","website","flight","jimmy"],
+    segs:[{s:"partial"},{s:"doc",mode:"hv"},{s:"doc",mode:"vh"}],
+    seen:["website","flight","jimmy"],
+    seenNote:"Jimmy saw the website, the breeder’s biography and the flight nanny. The farm itself, described as an alleged commercial breeding facility, he only read about.",
+    steps:{
+      farm:{role:"Produced", title:"Farm breeder, out of state", body:"The breeder’s biography described a farm where puppies were raised; the map describes the puppy as born in an alleged commercial breeding facility. Large-scale breeders use online puppy sale platforms to move puppies.", records:[], norec:"What Jimmy knows here is self-reported on the website. Platforms may not share breeder or transaction data with outside researchers.", vis:"told"},
+      website:{role:"Marketed or moved", title:"Online puppy sale website", body:"Jimmy searched by breed, read the breeder’s biography, and saw a guarantee that puppies on the site did not come from “puppy mills.” He completed the purchase entirely through the website.", records:["Transaction data held by the platform (access varies; some prohibit scraping)"], vis:"saw"},
+      flight:{role:"Marketed or moved", title:"Flight nanny", body:"Jimmy paid for transportation. A flight nanny accompanied the puppy on the plane across the country and delivered him directly to Jimmy.", records:["Interstate transport records","Florida health certificate for puppies offered for sale"], vis:"saw"},
+      jimmy:HOME_STEP("Jimmy’s home","Jimmy travels often for work and wanted a small companion who could fly with him, so he chose a Miniature Schnauzer.")
+    },
+    verdict:{kind:"lost", text:"Trail mostly reaches the origin. Transport records and the health certificate help, but the platform may not share its data, leaving a gap between the website and the breeder."}},
+  jody:{person:"Jody", poss:"Jody’s", choice:"“My breed association matched me with a breeder.”", who:"Jody’s ski-joring dog", pw:"niche",
+    path:["niche","assoc","direct:a","jody"],
+    segs:[{s:"doc"},{s:"doc",mx:610},{s:"doc"}],
+    seen:["niche","assoc","direct","jody"],
+    seenNote:"Jody saw almost everything: she met breeders in person, worked through the association, and flew to meet her puppy. This is the most visible pathway on the map.",
+    steps:{
+      niche:{role:"Produced", title:"Niche breeder", body:"A breeder planning an upcoming litter, matched to Jody by the breed’s national association. Niche breeders take pride in showing lineage; preservation breeders want people to see exactly where a puppy is from.", records:["Lineage and pedigree records","Show and competition records"], vis:"saw"},
+      assoc:{role:"Marketed or moved", title:"Breed association", body:"The association connected Jody with breeders in her region. She drove more than 16 hours to meet one, who had 12 breeding dogs in the home, and flew to meet another at an event. Both supported her, and she completed an interview and gave references.", records:["Interview, references and breeder recommendations"], vis:"saw"},
+      direct:{role:"Placed", title:"Bought direct, flown home", body:"A year later the puppy was born. Jody flew across the country to meet him, then flew home with her new puppy.", records:["Breeder’s pedigree paperwork"], vis:"saw"},
+      jody:HOME_STEP("Jody’s home","Today the puppy is a ski-joring and mushing dog, pulling Jody on cross-country skis.")
+    },
+    verdict:{kind:"found", text:"Trail reaches the origin, with room to spare. Lineage, the association and two other breeders all stand behind this pathway. Information here is very abundant."}},
+  jordan:{person:"Jordan", poss:"Jordan’s", choice:"“From a breeder I follow on social media.”", who:"Jordan’s Bully puppy", pw:"fashion",
+    path:["fashion","social","direct:b","jordan"],
+    segs:[{s:"doc"},{s:"partial"},{s:"doc"}],
+    seen:["social","direct","jordan"],
+    seenNote:"Jordan saw the breeder’s posts, messages and the hand delivery. He never visited the breeding facility.",
+    steps:{
+      fashion:{role:"Produced", title:"Fashion breeder", body:"A Bully breeder outside Tampa Bay but within driving distance. He posts new litters and show videos, and openly runs puppy sales as a full-time business.", records:["Public posts: litters, prices, breeding dogs, bloodlines"], vis:"hidden"},
+      social:{role:"Marketed or moved", title:"Social media and Bully shows", body:"A post about a car show with a Bully breed show led Jordan to a tagged breeder profile. He messaged about an advertised puppy, and the conversation moved to the phone.", records:["Public profile and posts"], norec:"", vis:"saw"},
+      direct:{role:"Placed", title:"Hand delivered", body:"The price depended on whether Jordan wanted a family pet or breeding rights. He chose breeding rights. The breeder drove the puppy to Jordan’s home, seeing hand delivery as part of building relationships with buyers who plan to breed.", records:["Florida health certificate for each puppy offered for sale"], vis:"saw"},
+      jordan:HOME_STEP("Jordan’s home","Jordan wanted something to build with his family. He hopes to start his own breeding program and compete in shows.")
+    },
+    verdict:{kind:"lost", text:"Trail is public, then private. Posts show the breeder and dogs, but the sale moved into DMs and phone calls, which are hard to verify."}},
+  allie:{person:"Allie", poss:"Allie’s", choice:"“My best friend gave me one of her puppies.”", who:"Allie’s Chihuahua", pw:"small",
+    path:["small","referral","direct:c","allie"],
+    segs:[{s:"partial"},{s:"partial"},{s:"doc"}],
+    seen:["small","referral","direct","allie"],
+    seenNote:"Allie saw the whole pathway. She knows the breeder personally and where the puppy was born and raised.",
+    steps:{
+      small:{role:"Produced", title:"Small-scale breeder", body:"Allie’s best friend breeds Chihuahuas on a small scale, raising dogs and puppies inside her home and selecting mainly for size and color.", records:[], norec:"No extensive genetic or family-lineage records.", vis:"saw"},
+      referral:{role:"Marketed or moved", title:"Word of mouth", body:"Allie wasn’t looking for a puppy. When a new litter was born, she fell in love with one in particular.", records:[], norec:"No listing or sale. The connection is a friendship.", vis:"saw"},
+      direct:{role:"Placed", title:"Given at no cost", body:"Her friend normally sold the puppies, but gave this one to Allie for free. Allie picked the puppy up at the breeder’s house.", records:["Veterinary records from each visit"], vis:"saw"},
+      allie:HOME_STEP("Allie’s home","Allie received the puppy’s vet records, but no pedigree or breeder-lineage paperwork.")
+    },
+    verdict:{kind:"found", text:"Trail reaches the origin through a relationship, not paperwork. Allie knows where her puppy was born; formal breeding records are limited."}},
+  kent:{person:"the new owner", poss:"the new owner’s", choice:"“I got him from a Facebook post.”", who:"Kent rehomes Hunter", pw:"rehoming",
+    path:["flbreeder","kenthome","facebook","kentnew"],
+    segs:[{s:"lost",fade:[1,.18]},{s:"partial"},{s:"partial"}],
+    seen:["kenthome","facebook","kentnew"],
+    seenNote:"Hunter’s new owner saw Kent and his Facebook post. The breeder sits out of view: the original paperwork didn’t come with Hunter.",
+    steps:{
+      flbreeder:{role:"Produced", title:"Breeder elsewhere in Florida", body:"Kent got Hunter from a breeder elsewhere in Florida.", records:[], norec:"Kent no longer had the original breeder paperwork, so nothing links the new owner to this stop.", vis:"hidden"},
+      kenthome:{role:"First placement", title:"Kent’s apartment, Pinellas County", body:"At first Hunter seemed like a good fit. But he grew quickly, and Kent realized he would become too large for his apartment and lifestyle.", records:["Veterinary records"], vis:"saw"},
+      facebook:{role:"Rehoming", title:"Facebook post", body:"Kent posted publicly that Hunter needed a new home. Friends shared the post and tagged others until someone offered to take him. They met in person to exchange ownership.", records:[], norec:"No formal record beyond the post itself.", vis:"saw"},
+      kentnew:HOME_STEP("Hunter’s new home","The new owner received Hunter’s veterinary records, but not the breeder paperwork.")
+    },
+    verdict:{kind:"lost", text:"Trail fades at Kent. To the new owner, Kent is the source, but he is only one point in Hunter’s journey. Rehoming is where information is least abundant."}},
+  marcus:{person:"the friend", poss:"the friend’s", choice:"“My friend’s dog had puppies.”", who:"Marcus’s litter", pw:"community",
+    path:["litter","give","friend"],
+    segs:[{s:"partial"},{s:"partial"}],
+    seen:["litter","give","friend"],
+    seenNote:"The friend knows exactly who bred the puppy: Marcus. But nothing about it is written down.",
+    steps:{
+      litter:{role:"Produced", title:"Accidental litter, community breeder", body:"Marcus meant to have his dog spayed, but the cost was more than he could manage and low-cost clinics were booked for weeks. She became pregnant before he could get an appointment.", records:[], norec:"No website, business name, listing or sales record.", vis:"saw"},
+      give:{role:"Placed", title:"Given to friends and neighbors", body:"When the puppies were old enough, a friend took one, a neighbor another, and a family member another. These placements happened through conversation and trust. Marcus surrendered the rest to a local shelter.", records:[], norec:"No formal sales record.", vis:"saw"},
+      friend:HOME_STEP("A friend’s home","One of Marcus’s puppies, placed through people he already knew.")
+    },
+    verdict:{kind:"lost", text:"Trail is known, but not recorded. Only interviews, vet records or a health certificate could confirm this pathway. The rest of the litter took another route: see Susie’s puppy."}},
+  jane:{person:"Jane", poss:"Jane’s", choice:"“I adopted from the Humane Society.”", who:"Jane’s puppy", pw:"shelter",
+    path:["unknown","stray","rural","hs:a","jane"],
+    segs:[{s:"lost",fade:[1,.18]},{s:"partial"},{s:"doc"},{s:"doc"}],
+    seen:["hs","jane"],
+    seenNote:"Jane saw the Humane Society and was told about one shelter before it. Everything earlier is unknown to her, and to anyone else.",
+    steps:{
+      unknown:{role:"Produced", title:"Origin unknown", body:"The puppy came from somewhere, inside or outside Florida. Nothing links it to a breeder or a birthplace.", records:[], norec:"No record links this puppy to who bred it or where it was born.", vis:"hidden"},
+      stray:{role:"Marketed or moved", title:"Found as a stray", body:"Strays reach shelters through animal control, a good samaritan or a transfer. Where the puppy was found may be noted. Who bred it is not.", records:["Possibly a pickup location, if animal control was involved"], vis:"hidden"},
+      rural:{role:"Marketed or moved", title:"Rural Florida shelter", body:"The puppy was listed here as a stray. This intake is the first point in its life that anyone wrote down.", records:["Stray intake record"], vis:"told"},
+      hs:{role:"Placed", title:"Humane Society", body:"When Jane asked where the puppy came from, staff said it had been transferred from a more rural Florida shelter.", records:["Adoption record","Transfer record from the sending shelter"], vis:"saw"},
+      jane:HOME_STEP("Jane’s home","Jane stopped by just to look. One puppy caught her eye within minutes. It had to be adopted that day, so after a short application and the fee, it went home with her.")
+    },
+    verdict:{kind:"lost", text:"Trail lost. The rural shelter’s stray intake is the first record of this puppy. Nothing before it can be traced from records."}},
+  susie:{person:"Susie", poss:"Susie’s", choice:"“I adopted from the Humane Society.”", who:"Susie’s puppy", pw:"shelter",
+    path:["litter","municipal","hs:b","susie"],
+    segs:[{s:"doc",mx:250},{s:"doc"},{s:"doc"}],
+    seen:["hs","susie"],
+    seenNote:"Susie saw the Humane Society and was told about the municipal shelter. The accidental litter, and the reason it happened, sat out of view.",
+    steps:{
+      litter:{role:"Produced", title:"Accidental litter, community breeder", body:"The owner meant to have his dog spayed, but cost and clinic wait times got in the way. He placed several puppies with friends and neighbors and surrendered the rest. It is the same story as Marcus’s litter, told from the shelter side.", records:[], norec:"No formal record here. What’s known comes from the owner’s account at surrender.", vis:"hidden"},
+      municipal:{role:"Marketed or moved", title:"Municipal shelter", body:"The puppy came in as an owner surrender rather than a stray, so the intake captured her history as the owner described it.", records:["Owner surrender intake: previous owner, reason and known history"], vis:"told"},
+      hs:{role:"Placed", title:"Humane Society", body:"The same adoption counter as Jane’s puppy, with a very different trail behind it. Staff knew this puppy came from the local municipal shelter.", records:["Adoption record","Transfer record from the municipal shelter"], vis:"saw"},
+      susie:HOME_STEP("Susie’s home","Susie wasn’t sure she was ready to adopt, but one puppy in the kennel area caught her attention. After a short application and the fee, she took her home that day.")
+    },
+    verdict:{kind:"found", text:"Trail reaches the origin, through the owner surrender record. The littermates placed with friends and neighbors left no records, and the origin points to an access-to-care gap: spay cost and clinic wait times."}},
+  flipper:{person:"the buyer", poss:"the buyer’s", choice:"“I bought him from a seller online.”", who:"A flipped puppy", pw:"flipper",
+    path:["anyb","rehomer","flipper","resold","buyer"],
+    segs:[{s:"lost",fade:[1,.18]},{s:"lost"},{s:"partial"},{s:"partial"}],
+    seen:["flipper","resold","buyer"],
+    seenNote:"The buyer dealt only with the flipper. Who owned the puppy before, and who bred it, sit out of view, and the flipper may say anything about them.",
+    steps:{
+      anyb:{role:"Produced", title:"Original breeder, any bucket", body:"The puppy came from a breeder in one of the buckets. Here it was a pet store puppy; it could as easily have been a classifieds litter or a community breeder. Large-scale Amish and English breeders are probably not a main source for flippers.", records:[], norec:"The buyer has no way to know which bucket. The trail is gone by this point.", vis:"hidden"},
+      rehomer:{role:"Marketed or moved", title:"Owner rehoming the puppy", body:"Flippers buy from people who are rehoming, such as owners who bought a puppy at a pet store and couldn’t keep it, or from Craigslist listings.", records:[], norec:"Nothing passes reliably from this owner to the buyer.", vis:"hidden"},
+      flipper:{role:"Marketed or moved", title:"Puppy flipper", body:"The flipper buys the puppy cheaply. They aren’t breeding; they’re an intermediary, closer to a broker than a breeder.", records:[], norec:"No reliable history of the puppy comes from this stop.", vis:"saw"},
+      resold:{role:"Placed", title:"Resold for double", body:"The flipper sells the puppy for about twice what they paid.", records:[], norec:"At most a listing or messages, and nothing that names the source.", vis:"saw"},
+      buyer:HOME_STEP("The buyer’s home","The buyer knows only the flipper.")
+    },
+    verdict:{kind:"lost", text:"Trail ends at the flipper. Whatever the flipper says about the puppy’s origin can’t be relied on."}},
+  research:{person:"the adopter", poss:"the adopter’s", choice:"“I adopted her straight from a research lab.”", who:"A former research beagle", pw:"research",
+    path:["research","labdirect","labhome"],
+    segs:[{s:"partial"},{s:"partial"}],
+    seen:["research","labdirect","labhome"],
+    seenNote:"The adopter dealt with the facility directly, so the source is in view. Most research dogs don’t take this route: they go to shelters first.",
+    steps:{
+      research:{role:"Produced", title:"Research facility", body:"Some research facilities breed dogs, often beagles. When a large beagle facility was shut down, most dogs went to shelters, but a few went straight to people.", records:[], norec:"What records follow these dogs hasn’t been assessed yet.", vis:"saw"},
+      labdirect:{role:"Placed", title:"Direct adoption from the facility", body:"Some labs, such as one at Davis, adopt dogs directly to the public: an adoption, but not from a shelter. In at least one state, new legislation bans breeding beagles for research and using them in research, so this pipeline is closing completely.", records:[], norec:"Not yet assessed.", vis:"saw"},
+      labhome:HOME_STEP("The adopter’s home","A pathway outside the original buckets: the source is a research facility, not a breeder.")
+    },
+    verdict:{kind:"found", text:"The source is known: the facility itself. How complete its records are hasn’t been assessed yet."}},
+  rescue:{person:"the adopter", poss:"the adopter’s", choice:"“I adopted a rescue puppy.”", who:"A puppy sold to a rescue", pw:"rescueresale",
+    path:["rbreeder","smallrescue","asrescue","rhome"],
+    segs:[{s:"lost",fade:[1,.18]},{s:"partial"},{s:"doc"}],
+    seen:["smallrescue","asrescue","rhome"],
+    seenNote:"The adopter saw what looked like a traditional rescue and an adoption. The breeder who sold the puppy to the rescue is out of view.",
+    steps:{
+      rbreeder:{role:"Produced", title:"Breeder, any bucket", body:"The puppy came from a breeder, someone who breeds larger numbers of puppies or only a few. The source bucket is the same as on any other pathway; only the intermediary has changed.", records:[], norec:"Hidden from the adopter: the puppy is presented as a rescue.", vis:"hidden"},
+      smallrescue:{role:"Marketed or moved", title:"“Rescue” organization", body:"The rescue buys puppies from breeders at a lower price, like a puppy flipper. It presents to the world as a traditional animal welfare organization that rescues dogs and puppies. This has been confirmed from a few places.", records:[], norec:"Whether intake records name the breeder isn’t known.", vis:"saw"},
+      asrescue:{role:"Placed", title:"Adopted out for a higher fee", body:"The puppy is adopted out as a rescue, with an “adoption fee” higher than what the rescue paid.", records:["Adoption record"], vis:"saw"},
+      rhome:HOME_STEP("The adopter’s home","The adopter believes the puppy was rescued.")
+    },
+    verdict:{kind:"lost", text:"Trail stops at the rescue. The adoption record exists, but it points to a rescue, not the breeder behind it."}},
+  found:{person:"the finder", poss:"the finder’s", choice:"“I found him on the street and kept him.”", who:"A found dog", pw:"found",
+    path:["unknown","foundst","fhome"],
+    segs:[{s:"lost",mx:220,fade:[1,.18]},{s:"partial"}],
+    seen:["foundst","fhome"],
+    seenNote:"The finder knows where they found the dog, and nothing before that.",
+    steps:{
+      unknown:{role:"Produced", title:"Origin unknown", body:"The dog could have been someone’s pet, or abandoned. There’s no way to tell. Jane’s puppy started at this same unknown.", records:[], norec:"No origin to trace.", vis:"hidden"},
+      foundst:{role:"Marketed or moved", title:"Found, or taken", body:"Some people take in a stray directly instead of going through a shelter. A finder might bring home a stray mom and her litter, keep a puppy, and place the rest themselves, with only a vet office as a touch point. Others find a lost puppy whose owner doesn’t want it back. Dogs can also be stolen: there has been a string of dog thefts.", records:[], norec:"No intake, no transfer, no record.", vis:"saw"},
+      fhome:HOME_STEP("The finder’s home","There’s not really much of a pathway after this point, because there’s no origin.")
+    },
+    verdict:{kind:"lost", text:"No origin, and no pathway to follow. Even when a finder places a litter or an owner turns up, the original origin stays hard to trace."}}
+};
+const T_ORDER = ["milo","jimmy","jody","jordan","allie","kent","marcus","jane","susie","flipper","research","rescue","found"];
+
+const tsid = ref => ref.split(":")[0];
+function tpt(ref) { const [id, port] = ref.split(":"); const s = T_ST[id]; return port ? s.ports[port] : {x:s.x, y:s.y}; }
+function troute(a, b, mode, mx) {
+  const R = 16;
+  if (a.y === b.y) return `M${a.x},${a.y} H${b.x}`;
+  if (a.x === b.x) return `M${a.x},${a.y} V${b.y}`;
+  const sx = Math.sign(b.x - a.x), sy = Math.sign(b.y - a.y), dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
+  if (mode === "hv") { const r = Math.min(R, dx, dy); return `M${a.x},${a.y} H${b.x - sx*r} Q${b.x},${a.y} ${b.x},${a.y + sy*r} V${b.y}`; }
+  if (mode === "vh") { const r = Math.min(R, dx, dy); return `M${a.x},${a.y} V${b.y - sy*r} Q${a.x},${b.y} ${a.x + sx*r},${b.y} H${b.x}`; }
+  const m = mx != null ? mx : (a.x + b.x) / 2;
+  const r = Math.min(R, dy/2, Math.abs(m - a.x), Math.abs(b.x - m));
+  return `M${a.x},${a.y} H${m - sx*r} Q${m},${a.y} ${m},${a.y + sy*r} V${b.y - sy*r} Q${m},${b.y} ${m + sx*r},${b.y} H${b.x}`;
+}
+
+const tsvg = $("#tmap");
+const tdefs = el("defs", {}, tsvg);
+el("rect", {x:0, y:300, width:1000, height:890, class:"band"}, tsvg);
+el("line", {x1:0, x2:1000, y1:300, y2:300, class:"stateline"}, tsvg);
+{ const t = el("text", {x:36, y:292, "text-anchor":"start", class:"bandlbl"}, tsvg); t.textContent = "Florida state line"; }
+{ const t = el("text", {x:14, y:175, "text-anchor":"middle", transform:"rotate(-90 14 175)", class:"bandlbl"}, tsvg); t.textContent = "Outside Florida"; }
+{ const t = el("text", {x:14, y:745, "text-anchor":"middle", transform:"rotate(-90 14 745)", class:"bandlbl"}, tsvg); t.textContent = "Florida"; }
+[
+  {t:"Produced", s:"Where the puppy was born", x:110, x1:28, x2:205},
+  {t:"Marketed or moved", s:"Who sold it on or carried it", x:407, x1:230, x2:620},
+  {t:"Placed", s:"Who handed it over", x:690, x1:640, x2:775},
+  {t:"Household", s:"Who has the puppy now", x:895, x1:800, x2:990}
+].forEach(c => {
+  const t = el("text", {x:c.x, y:24, "text-anchor":"middle", class:"colhead"}, tsvg); t.textContent = c.t;
+  const s = el("text", {x:c.x, y:42, "text-anchor":"middle", class:"colsub"}, tsvg); s.textContent = c.s;
+  el("rect", {x:c.x1, y:52, width:c.x2 - c.x1, height:3, rx:1.5, class:"colbar"}, tsvg);
+});
+let tmaskN = 0;
+function tfade(a, b, from, to) {
+  const id = "tfm" + (tmaskN++);
+  const g = el("linearGradient", {id:id + "g", gradientUnits:"userSpaceOnUse", x1:a.x, y1:a.y, x2:b.x, y2:b.y}, tdefs);
+  el("stop", {offset:"0", "stop-color":"#fff", "stop-opacity":String(from)}, g);
+  el("stop", {offset:"1", "stop-color":"#fff", "stop-opacity":String(to)}, g);
+  const m = el("mask", {id, maskUnits:"userSpaceOnUse", x:0, y:0, width:1000, height:1190}, tdefs);
+  el("rect", {x:0, y:0, width:1000, height:1190, fill:`url(#${id}g)`}, m);
+  return `url(#${id})`;
+}
+const tsegG = el("g", {}, tsvg);
+T_ORDER.forEach(k => {
+  const s = T_STORIES[k];
+  s._segEls = s.segs.map((sg, j) => {
+    const a = tpt(s.path[j]), b = tpt(s.path[j+1]);
+    const p = el("path", {d:troute(a, b, sg.mode, sg.mx), class:`seg ${sg.s}`}, tsegG);
+    if (sg.fade) p.setAttribute("mask", tfade(a, b, sg.fade[1], sg.fade[0]));
+    return p;
+  });
+});
+const tstG = el("g", {}, tsvg);
+for (const id in T_ST) {
+  const s = T_ST[id];
+  const g = el("g", {class:`st ${s.kind}${s.y > 300 ? " inband" : ""}`, tabindex:"0", role:"button", "aria-label":`${s.title}, ${s.sub}`}, tstG);
+  let top, bottom;
+  if (s.kind === "interchange") {
+    const ys = Object.values(s.ports).map(p => p.y), y0 = Math.min(...ys) - 22, y1 = Math.max(...ys) + 22;
+    el("rect", {x:s.x - 22, y:y0 - 10, width:44, height:y1 - y0 + 20, fill:"transparent"}, g);
+    el("rect", {x:s.x - 11, y:y0, width:22, height:y1 - y0, rx:11, class:"dot"}, g);
+    top = y0; bottom = y1;
+  } else {
+    const r = s.kind === "home" ? 11 : s.kind === "unknown" ? 12 : 9;
+    el("circle", {cx:s.x, cy:s.y, r:22, fill:"transparent"}, g);
+    el("circle", {cx:s.x, cy:s.y, r, class:"dot"}, g);
+    if (s.kind === "unknown") { const q = el("text", {x:s.x, y:s.y + 4.5, class:"qmark"}, g); q.textContent = "?"; }
+    top = s.y - r; bottom = s.y + r;
+  }
+  let tx = s.x, ty, sy, anchor = "middle";
+  if (s.lab === "above") { ty = top - 26; sy = top - 10; }
+  else if (s.lab === "below") { ty = bottom + 22; sy = bottom + 38; }
+  else if (s.lab === "right") { anchor = "start"; tx = s.x + 17; ty = s.y - 5; sy = s.y + 15; }
+  else { anchor = "end"; tx = s.x - 17; ty = s.y - 5; sy = s.y + 15; }
+  const t = el("text", {x:tx, y:ty, "text-anchor":anchor, class:"t"}, g); t.textContent = s.title;
+  const u = el("text", {x:tx, y:sy, "text-anchor":anchor, class:"s"}, g); u.textContent = s.sub;
+  if (s.rec) s._doc = el("path", {class:"doc", d:"M0,0 h5.5 l2.5,2.5 v8.5 h-8 z"}, g);
+  s._t = t; s._g = g;
+  g.addEventListener("click", () => tJump(id));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tJump(id); } });
+}
+function tGlyphs() {
+  for (const id in T_ST) { const s = T_ST[id]; if (!s._doc) continue; const bb = s._t.getBBox(); s._doc.setAttribute("transform", `translate(${bb.x - 14},${bb.y + bb.height/2 - 5.5})`); }
+}
+tGlyphs();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(tGlyphs);
+
+const tmarker = el("g", {id:"tmarker", "aria-hidden":"true"}, tsvg);
+el("circle", {r:14}, tmarker);
+el("ellipse", {cx:0, cy:3, rx:4.6, ry:3.8, class:"paw"}, tmarker);
+[[-5,-2.5],[-1.8,-5.6],[1.8,-5.6],[5,-2.5]].forEach(([x,y]) => el("circle", {cx:x, cy:y, r:1.9, class:"paw"}, tmarker));
+const tSetMarker = (x, y) => tmarker.setAttribute("transform", `translate(${x},${y})`);
+
+const tstate = {story:"milo", pos:4, deepest:4, view:"full", busy:false};
+const tcur = () => T_STORIES[tstate.story];
+const tIdx = (story, id) => story.path.findIndex(r => tsid(r) === id);
+const tpicker = $("#picker");
+T_ORDER.forEach((k, i) => {
+  const s = T_STORIES[k], isNew = PATHS[s.pw].isNew;
+  if (i === 0 || isNew !== PATHS[T_STORIES[T_ORDER[i-1]].pw].isNew) { const h = document.createElement("p"); h.className = "grp"; h.textContent = isNew ? "Added pathways" : "Core buckets"; tpicker.appendChild(h); }
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.story = k;
+  b.innerHTML = `<span class="q">${s.choice}</span><span class="who">${s.who}</span><span class="pw">${PATHS[s.pw].name}</span>${isNew ? `<span class="new">New</span>` : ""}`;
+  b.addEventListener("click", () => tSelect(k));
+  tpicker.appendChild(b);
+});
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function tApply() {
+  const st = tcur(), n = st.path.length, seenView = tstate.view === "seen";
+  tsvg.classList.toggle("seen-mode", seenView);
+  T_ORDER.forEach(k => {
+    const s = T_STORIES[k];
+    s._segEls.forEach((e, j) => {
+      e.classList.remove("traced","ahead","other","viewhidden");
+      if (k !== tstate.story) { e.classList.add("other"); return; }
+      e.classList.add(j >= tstate.deepest ? "traced" : "ahead");
+      if (seenView && !(s.seen.includes(tsid(s.path[j])) && s.seen.includes(tsid(s.path[j+1])))) e.classList.add("viewhidden");
+    });
+  });
+  // bring the active story's segments to the top of the stack
+  st._segEls.forEach(e => tsegG.appendChild(e));
+  for (const id in T_ST) {
+    const g = T_ST[id]._g;
+    g.classList.remove("other","current","reached","pending","viewhidden");
+    const i = tIdx(st, id);
+    if (i < 0) { g.classList.add("other"); continue; }
+    g.classList.add(i === tstate.pos ? "current" : i >= tstate.deepest ? "reached" : "pending");
+    if (seenView && !st.seen.includes(id)) g.classList.add("viewhidden");
+  }
+  if (!tstate.busy) { const p = tpt(st.path[seenView ? n - 1 : tstate.pos]); tSetMarker(p.x, p.y); }
+  tCard(); tUI();
+}
+function tUI() {
+  const st = tcur(), n = st.path.length, seenView = tstate.view === "seen";
+  tpicker.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.story === tstate.story)));
+  $("#v-full").setAttribute("aria-pressed", String(!seenView));
+  $("#v-seen").setAttribute("aria-pressed", String(seenView));
+  $("#v-seen").textContent = `What ${st.person} saw`;
+  $("#controls").hidden = seenView;
+  $("#b-back").disabled = tstate.busy || tstate.pos === 0;
+  $("#b-fwd").disabled = tstate.busy || tstate.pos === n - 1;
+  $("#b-play").disabled = tstate.busy;
+}
+function tCard() {
+  const st = tcur(), n = st.path.length, card = $("#tcard");
+  const openBtn = `<button type="button" class="openpw" id="b-openpw">See the full ${PATHS[st.pw].name.toLowerCase()} pathway →</button>`;
+  if (tstate.view === "seen") {
+    card.innerHTML = `<p class="where">${cap(st.poss)} view</p><h3>What ${st.person} could see</h3><p>${st.seenNote}</p><button type="button" class="btn secondary" id="b-full">Show the full journey</button>`;
+    $("#b-full").addEventListener("click", () => tView("full"));
+    return;
+  }
+  const id = tsid(st.path[tstate.pos]), step = st.steps[id];
+  let dots = `<span class="end">Origin</span>`;
+  for (let k = 0; k < n; k++) dots += (k ? "<b></b>" : "") + `<i class="${(k >= tstate.deepest ? "done" : "") + (k === tstate.pos ? " now" : "")}"></i>`;
+  dots += `<span class="end">Household</span>`;
+  const back = n - 1 - tstate.pos;
+  const where = back === 0 ? "Starting point: what the household says" : `${back} ${back === 1 ? "stop" : "stops"} back from ${st.poss} home`;
+  let html = `<div class="trail" aria-hidden="true">${dots}</div><p class="where">${where}</p><span class="role">${step.role}</span><h3>${step.title}</h3><p>${step.body}</p>`;
+  if (back > 0) {
+    if (step.records.length) html += `<div class="records"><h4>Records created here</h4><ul>${step.records.map(r => `<li>${r}</li>`).join("")}</ul></div>`;
+    if (step.norec) html += `<p class="norec">${step.norec}</p>`;
+    else if (!step.records.length) html += `<p class="norec">No formal record is created at this stop.</p>`;
+  }
+  if (step.vis === "saw") html += `<p class="vis">${cap(st.person)} dealt with this stop directly.</p>`;
+  else if (step.vis === "told") html += `<p class="vis">${cap(st.person)} was told about this stop.</p>`;
+  else if (step.vis === "hidden") html += `<p class="vis">Out of ${st.poss} view.</p>`;
+  if (tstate.pos === 0) html += `<p class="verdict ${st.verdict.kind}">${st.verdict.text}</p>`;
+  html += openBtn;
+  card.innerHTML = html;
+  $("#b-openpw").addEventListener("click", () => selectPath(st.pw, {scroll:true}));
+}
+function tAnimate(path, reverse) {
+  const L = path.getTotalLength(), dur = reduce ? 0 : Math.max(500, Math.min(1400, L * 2.6));
+  return new Promise(res => {
+    if (!dur) { const p = path.getPointAtLength(reverse ? 0 : L); tSetMarker(p.x, p.y); res(); return; }
+    const t0 = performance.now();
+    (function f(now) {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      const p = path.getPointAtLength(reverse ? L * (1 - e) : L * e); tSetMarker(p.x, p.y);
+      t < 1 ? requestAnimationFrame(f) : res();
+    })(t0);
+  });
+}
+function tScroll(ref) {
+  const sc = $("#tscroller");
+  const scale = tsvg.getBoundingClientRect().width / 1000, p = tpt(ref), o = {behavior: reduce ? "auto" : "smooth"};
+  if (sc.scrollWidth > sc.clientWidth + 2) o.left = p.x * scale - sc.clientWidth / 2;
+  if (sc.scrollHeight > sc.clientHeight + 2) o.top = p.y * scale - sc.clientHeight / 2;
+  if ("left" in o || "top" in o) sc.scrollTo(o);
+}
+async function tBack() {
+  if (tstate.busy || tstate.pos === 0) return;
+  const st = tcur(), j = tstate.pos - 1;
+  tstate.busy = true; tstate.deepest = Math.min(tstate.deepest, j); tApply();
+  tScroll(st.path[j]); await tAnimate(st._segEls[j], true);
+  tstate.pos = j; tstate.busy = false; tApply();
+}
+async function tFwd() {
+  const st = tcur();
+  if (tstate.busy || tstate.pos === st.path.length - 1) return;
+  const j = tstate.pos;
+  tstate.busy = true; tApply();
+  tScroll(st.path[j + 1]); await tAnimate(st._segEls[j], false);
+  tstate.pos = j + 1; tstate.busy = false; tApply();
+}
+async function tPlay() {
+  if (tstate.busy) return;
+  const st = tcur(), n = st.path.length;
+  tstate.busy = true; tstate.deepest = 0; tstate.pos = 0;
+  const p0 = tpt(st.path[0]); tSetMarker(p0.x, p0.y); tApply(); tScroll(st.path[0]);
+  await sleep(500);
+  for (let j = 0; j < n - 1; j++) {
+    tScroll(st.path[j + 1]);
+    await tAnimate(st._segEls[j], false);
+    tstate.pos = j + 1; tApply();
+    await sleep(450);
+  }
+  tstate.busy = false; tApply();
+}
+function tSelect(k) {
+  if (tstate.busy) return;
+  const n = T_STORIES[k].path.length;
+  Object.assign(tstate, {story:k, pos:n - 1, deepest:n - 1});
+  tApply(); tScroll(T_STORIES[k].path[n - 1]);
+}
+function tView(v) { if (tstate.busy) return; tstate.view = v; tApply(); }
+function tJump(id) {
+  if (tstate.busy) return;
+  tstate.view = "full";
+  let i = tIdx(tcur(), id);
+  if (i < 0) {
+    const k = T_ORDER.find(k => tIdx(T_STORIES[k], id) >= 0);
+    if (!k) return;
+    const n = T_STORIES[k].path.length;
+    Object.assign(tstate, {story:k, pos:n - 1, deepest:n - 1});
+    i = tIdx(tcur(), id);
+  }
+  tstate.pos = i; tstate.deepest = Math.min(tstate.deepest, i);
+  tApply(); tScroll(tcur().path[i]);
+}
+$("#b-back").addEventListener("click", tBack);
+$("#b-fwd").addEventListener("click", tFwd);
+$("#b-play").addEventListener("click", tPlay);
+$("#v-full").addEventListener("click", () => tView("full"));
+$("#v-seen").addEventListener("click", () => tView("seen"));
+tApply();
+
+/* ================= SPECTRUM ================= */
+const TIERS = [["Limited",["rehoming","community","flipper","rescueresale","found","norights"]],["Varies",["shelter"]],["Depends on the source",["guardian","small","fashion","online"]],["Abundant",["petstore","niche"]]];
+const spec = $("#spec");
+TIERS.forEach(([label, ks]) => {
+  const t = document.createElement("div"); t.className = "tier";
+  t.innerHTML = `<h5>${label}</h5><div></div>`;
+  ks.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${PATHS[k].name} <span aria-hidden="true">→</span>`; b.addEventListener("click", () => selectPath(k, {scroll:true})); t.lastChild.appendChild(b); });
+  spec.appendChild(t);
+});
+
+/* ================= FRAMEWORK TOGGLE ================= */
+const fw = $("#fw"); let fwRun = 0;
+async function pulseCards(order) {
+  const my = ++fwRun, cards = [...fw.querySelectorAll(".role-card")];
+  for (const i of order) { if (my !== fwRun) return; cards.forEach(c => c.classList.remove("pulse")); cards[i].classList.add("pulse"); await sleep(520); }
+  cards.forEach(c => c.classList.remove("pulse"));
+}
+function setDir(back) {
+  fw.classList.toggle("back", back);
+  $("#fw-f").setAttribute("aria-pressed", String(!back)); $("#fw-b").setAttribute("aria-pressed", String(back));
+  $("#fw-say").textContent = back ? "Read backward: start with the household and trace the pathway until you reach the original source, or a point where it’s no longer clear." : "Read forward: how a puppy moves from where it was produced to the household.";
+  $("#fw-foot").textContent = back ? "Example questions sit on each card. Ask them one stop at a time, moving backward, until the original source is identified or the pathway stops being clear." : "A puppy can move through several pathways before it reaches a household. A breeder can sell directly to a consumer, or to a broker or pet store. Friends, family members, online platforms, shelters, rescues, and transporters can also be part of the pathway.";
+  pulseCards(back ? [3,2,1,0] : [0,1,2,3]);
+}
+$("#fw-f").addEventListener("click", () => setDir(false));
+$("#fw-b").addEventListener("click", () => setDir(true));
+
+/* ================= HERO ROAD ================= */
+const HERO = [{n:"01",t:"Produced",s:"The original source"},{n:"02",t:"Marketed",s:"Platforms & referrals"},{n:"02",t:"Moved",s:"Brokers & transport"},{n:"03",t:"Placed",s:"Store, shelter, breeder"},{n:"",t:"Household",s:"Where the story starts"}];
+let heroW = 0;
+function buildHero(animate) {
+  const box = $("#hero-road"), Wd = Math.round(box.clientWidth);
+  if (!Wd) return; heroW = Wd;
+  const n = HERO.length, vertical = Wd < 640, pts = []; let H, d;
+  if (!vertical) {
+    H = 240;
+    for (let i = 0; i < n; i++) pts.push({x: 80 + i * (Wd - 160) / (n - 1), y: i % 2 === 0 ? 150 : 90});
+    const seq = [{x:-40, y:pts[0].y}, ...pts, {x:Wd + 40, y:pts[n-1].y}];
+    d = `M${seq[0].x},${seq[0].y}`;
+    for (let k = 1; k < seq.length; k++) { const a = seq[k-1], b = seq[k], dx = b.x - a.x; d += ` C${a.x + dx/2},${a.y} ${b.x - dx/2},${b.y} ${b.x},${b.y}`; }
+  } else {
+    H = n * 96 + 20;
+    for (let i = 0; i < n; i++) pts.push({x: i % 2 === 0 ? 44 : 100, y: 50 + i * 96});
+    const seq = [{x:pts[0].x, y:0}, ...pts, {x:pts[n-1].x, y:H}];
+    d = `M${seq[0].x},${seq[0].y}`;
+    for (let k = 1; k < seq.length; k++) { const a = seq[k-1], b = seq[k], dy = b.y - a.y; d += ` C${a.x},${a.y + dy/2} ${b.x},${b.y - dy/2} ${b.x},${b.y}`; }
+  }
+  let sts = "";
+  pts.forEach((p, i) => {
+    const home = i === n - 1; let lt;
+    if (!vertical) {
+      const low = p.y > 120, ty = low ? p.y + 44 : p.y - 50, sy = ty + 18, ny = ty - 18;
+      lt = `${HERO[i].n ? `<text class="hs-n" x="${p.x}" y="${low ? ty - 17 : ny}" text-anchor="middle">${HERO[i].n}</text>` : ""}<text class="hs-t" x="${p.x}" y="${ty}" text-anchor="middle">${HERO[i].t}</text><text class="hs-s" x="${p.x}" y="${sy}" text-anchor="middle">${HERO[i].s}</text>`;
+    } else lt = `<text class="hs-t" x="${p.x + 30}" y="${p.y - 2}">${HERO[i].t}</text><text class="hs-s" x="${p.x + 30}" y="${p.y + 16}">${HERO[i].s}</text>`;
+    sts += `<g class="hs-st${home ? " home" : ""}"><circle class="hs-dot" cx="${p.x}" cy="${p.y}" r="13"/>${lt}</g>`;
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="A puppy’s pathway: produced, marketed, moved, placed, and finally the household.">
+    <defs><mask id="heroMask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="${Wd + 120}" height="${H + 120}"><path id="heroMaskPath" d="${d}" fill="none" stroke="#fff" stroke-width="90"/></mask></defs>
+    <g mask="url(#heroMask)"><path class="road" d="${d}"/><path class="roadmark" d="${d}"/></g>${sts}
+    <g id="heroPaw" opacity="0"><circle r="15"/><ellipse cx="0" cy="3" rx="5" ry="4" class="paw"/><circle cx="-5.3" cy="-2.6" r="2" class="paw"/><circle cx="-1.9" cy="-6" r="2" class="paw"/><circle cx="1.9" cy="-6" r="2" class="paw"/><circle cx="5.3" cy="-2.6" r="2" class="paw"/></g></svg>`;
+  const stEls = [...box.querySelectorAll(".hs-st")], road = box.querySelector(".road"), mp = $("#heroMaskPath"), paw = $("#heroPaw");
+  const L = road.getTotalLength();
+  const lens = pts.map(p => { let best = 0, bd = Infinity; for (let k = 0; k <= 500; k++) { const q = road.getPointAtLength(L*k/500), dd = (q.x-p.x)**2 + (q.y-p.y)**2; if (dd < bd) { bd = dd; best = L*k/500; } } return best; });
+  if (!animate || reduce) { stEls.forEach(s => s.classList.add("on")); const q = road.getPointAtLength(lens[n-1]); paw.setAttribute("transform", `translate(${q.x},${q.y})`); paw.setAttribute("opacity","1"); return; }
+  mp.style.strokeDasharray = `${L} ${L}`; mp.style.strokeDashoffset = L;
+  setTimeout(() => {
+    const t0 = performance.now(), dur = 3800, end = lens[n-1];
+    paw.setAttribute("opacity", "1");
+    (function f(now) {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      mp.style.strokeDashoffset = L - L * e;
+      const q = road.getPointAtLength(end * e); paw.setAttribute("transform", `translate(${q.x},${q.y})`);
+      stEls.forEach((s, i) => { if (end * e >= lens[i] - 8) s.classList.add("on"); });
+      if (t < 1) requestAnimationFrame(f); else mp.style.strokeDashoffset = 0;
+    })(t0);
+  }, 400);
+}
+buildHero(true);
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { const w = Math.round($("#hero-road").clientWidth); if (w && w !== heroW) buildHero(false); }, 150); }).observe($("#hero-road"));
+
+/* ================= STATS COUNT-UP, REVEAL, NAV ================= */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+}), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; sio.unobserve(e.target);
+  const b = e.target, to = +b.dataset.count, suf = b.dataset.suffix;
+  if (reduce) return;
+  const t0 = performance.now();
+  (function f(now) { const t = Math.min(1, (now - t0) / 1200); b.textContent = Math.round(to * ease(t)) + suf; if (t < 1) requestAnimationFrame(f); })(t0);
+}), {threshold:.6});
+document.querySelectorAll("[data-count]").forEach(n => sio.observe(n));
+const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fio.unobserve(e.target); pulseCards([0,1,2,3]); } }), {threshold:.5});
+fio.observe(fw);
+
+const links = [...document.querySelectorAll(".nav a.lnk")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+function spy() {
+  $("#nav").classList.toggle("scrolled", scrollY > 10);
+  let idx = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) idx = i; });
+  links.forEach((a, i) => a.classList.toggle("on", i === idx));
+}
+addEventListener("scroll", spy, {passive:true}); spy();
+
+/* ================= INIT ================= */
+const h = location.hash.replace("#path-", "");
+selectPath(PATHS[h] ? h : "petstore", {init:true});
+if (PATHS[h]) setTimeout(() => $("#pathways").scrollIntoView(), 50);
+})();
+</script>
+</body>
+</html>
