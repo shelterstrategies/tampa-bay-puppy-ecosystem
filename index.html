@@ -338,6 +338,22 @@ section{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:70px}
 .qcard li{background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem}
 @media (max-width:820px){.ab,.qgrid{grid-template-columns:1fr}}
 
+/* why this matters */
+.mt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mt-card{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column}
+.mt-card .num{font:800 .78rem var(--head);color:var(--amber);letter-spacing:.12em}
+.mt-card h3{margin:6px 0 10px;font-size:1.15rem;color:var(--brand)}
+.mt-card p{margin:0 0 10px;font-size:.96rem}
+.mt-card .chips{margin-top:auto;padding-top:8px}
+a.chip{text-decoration:none}
+.mt-take{margin-top:18px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px 32px;align-items:start}
+.mt-take .num{font:800 .78rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--on-brand) 75%,transparent)}
+.mt-take h3{font-size:clamp(1.25rem,2.2vw,1.6rem);margin:8px 0 0}
+.mt-take p:last-child{margin:0}
+@media (max-width:1000px){.mt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.mt-take{grid-template-columns:1fr}}
+@media (max-width:640px){.mt-grid{grid-template-columns:1fr}}
+
 /* next */
 .road4{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch}
 .nx{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:22px}
@@ -371,6 +387,7 @@ footer p{margin:0 0 6px;max-width:80ch}
       <li><a class="lnk" href="#pathways">Pathways</a></li>
       <li><a class="lnk" href="#map">Full map</a></li>
       <li><a class="lnk" href="#findings">Findings</a></li>
+      <li><a class="lnk" href="#matters">Why this matters</a></li>
       <li><a class="lnk" href="#next">Next steps</a></li>
     </ul>
   </div>
@@ -543,6 +560,25 @@ footer p{margin:0 0 6px;max-width:80ch}
       <div class="qcard reveal"><h4>How do puppies move?</h4><p>How a puppy physically moves from its original source to the final consumer.</p><ul><li>Direct pickup from breeder</li><li>Ground transportation</li><li>Flight nanny</li><li>Brokers</li><li>Pet stores</li><li>Shelter or rescue transfers</li><li>Foster homes</li><li>Guardian homes</li><li>Training facilities</li><li>Rehoming</li></ul></div>
       <div class="qcard reveal"><h4>Who are breeders selling to?</h4><p>The people, businesses, and organizations that receive puppies directly from breeders.</p><ul><li>Family households</li><li>Other breeders</li><li>Brokers</li><li>Pet stores</li><li>Training facilities or organizations</li><li>Service or working dog programs</li><li>Government agencies</li><li>Show or sport participants</li></ul></div>
       <div class="qcard reveal"><h4>What triggers a puppy’s journey?</h4><p>The event or decision that starts the pathway to a new owner.</p><ul><li>Person decides they want a puppy</li><li>Breeder advertises an available litter</li><li>Friend or neighbor offers a puppy</li><li>Pet store receives puppies for sale</li><li>Puppy surrendered to shelter or rescue</li><li>Current owner rehomes</li></ul></div>
+    </div>
+  </section>
+
+  <!-- WHY THIS MATTERS -->
+  <section id="matters" aria-labelledby="mt-h">
+    <p class="eyebrow">Why this matters</p>
+    <h2 id="mt-h">Each group sees one stop. The map shows the whole pathway.</h2>
+    <p class="intro">Households see the last stop. Shelters see who came in. The USDA sees its licensees. Putting those views on one map makes six things possible.</p>
+    <div class="mt-grid">
+      <div class="mt-card reveal"><span class="num">01</span><h3>A win at one stop can be a reroute</h3><p>Pinellas County allows pet store puppy sales and Hillsborough County doesn’t. The research beagle pipeline is shrinking. When one route narrows, puppies may move to routes with fewer records.</p><p>That hasn’t been shown yet. A whole map is what would let anyone see it.</p><div class="chips"><button type="button" class="chip" data-pw="flipper">Puppy flipper <span class="go" aria-hidden="true">→</span></button><button type="button" class="chip" data-pw="rescueresale">Sale to rescue <span class="go" aria-hidden="true">→</span></button></div></div>
+      <div class="mt-card reveal"><span class="num">02</span><h3>Paperwork shapes who gets studied</h3><p>Pet stores and licensed breeders leave records. Community breeders, rehoming, and puppy flippers leave only what people say.</p><p>Researchers and regulators work from what is written down, so one group tends to get studied and the other guessed at. That can make keeping records feel like a penalty.</p><div class="chips"><a class="chip" href="#findings">Information levels <span class="go" aria-hidden="true">→</span></a></div></div>
+      <div class="mt-card reveal"><span class="num">03</span><h3>Some supply starts with a gap in vet care</h3><p>Marcus meant to spay his dog. The cost was more than he could manage, and low-cost clinics were booked for weeks.</p><p>The litter that followed went to friends, neighbors, and a shelter. That ties breeding to access to care.</p><div class="chips"><button type="button" class="chip" data-pw="community">Community <span class="go" aria-hidden="true">→</span></button></div></div>
+      <div class="mt-card reveal"><span class="num">04</span><h3>The stories show how a trail is lost</h3><p>Jane’s and Susie’s puppies came from the same Humane Society. One arrived as a stray, with no record before intake. The other came with an owner surrender record that reaches the origin.</p><p>Trails end like this on many pathways. That is why it is hard to track every source, and why no one has an accurate count of puppies by origin.</p><div class="chips"><button type="button" class="chip" data-pw="shelter">Shelter &amp; rescue <span class="go" aria-hidden="true">→</span></button></div></div>
+      <div class="mt-card reveal"><span class="num">05</span><h3>Where records stop, trust is the only way in</h3><p>Pet stores and licensed facilities create records, though most are privately held. Community breeders, rehoming, and puppy flippers leave almost none.</p><p>Those pathways can only be understood by working with the people in them.</p><div class="chips"><button type="button" class="chip" data-pw="rehoming">Rehoming <span class="go" aria-hidden="true">→</span></button></div></div>
+      <div class="mt-card reveal"><span class="num">06</span><h3>Another community can run the same process</h3><p>Start with what the household says. Trace back one stop at a time. Sort the sources into breeder buckets and rate the records that link each step.</p><p>The roadmap for other communities starts from these steps.</p><div class="chips"><a class="chip" href="#next">Next steps <span class="go" aria-hidden="true">→</span></a></div></div>
+    </div>
+    <div class="why-card dark reveal mt-take">
+      <div><span class="num">What follows</span><h3>Keep breeders and sellers visible, so puppies can be tracked</h3></div>
+      <div><p>Rescues and shelters often focus on the sources that are easiest to see, without knowing whether those sources are the main problem. Puppy volumes by pathway haven’t been measured.</p><p>That is a reason to keep breeders and sellers in the documented pathways. Pushed out of sight, their puppies can no longer be tracked.</p></div>
     </div>
   </section>
 
@@ -1053,6 +1089,9 @@ function chips(box, local) {
   });
 }
 chips($("#chips-local"), true); chips($("#chips-out"), false);
+
+/* ================= WHY THIS MATTERS ================= */
+document.querySelectorAll("#matters [data-pw]").forEach(b => b.addEventListener("click", () => selectPath(b.dataset.pw, {scroll:true})));
 
 /* ================= FULL MAP: TRACER ================= */
 const T_ST = {
