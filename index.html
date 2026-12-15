@@ -195,6 +195,19 @@ section{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:70px}
 .marker circle{fill:var(--amber);stroke:var(--panel);stroke-width:3}
 
 .info{display:grid;grid-template-columns:auto 1fr;gap:18px;margin:22px 0 0;background:var(--fl-band);border-radius:20px;padding:22px 24px}
+.marker .mlabel rect{fill:var(--brand)}
+.marker .mlabel text{font:700 12px var(--head);fill:var(--on-brand)}
+.pawhint{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:.9rem;color:var(--ink)}
+.pawhint svg{flex:none}
+.dogtag{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-soft);background:var(--surface);border-radius:999px;padding:5px 14px 5px 6px}
+.dogtag b{color:var(--brand)}
+#xp-stories .story{margin:16px 0 0}
+.info .infodef{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--brand) 15%,transparent);font-size:.88rem;color:var(--ink-soft)}
+.tdef{font-size:.86rem;color:var(--ink-soft);margin:0 0 10px;line-height:1.45}
+.titem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 8px}
+.titem .why{font-size:.8rem;color:var(--ink-soft);line-height:1.35;padding-left:4px}
+.tnote{font-size:.88rem;color:var(--ink-soft);margin:12px 0 0}
+.ab .caveat{margin:12px 0 0;font-size:.86rem;font-style:italic}
 .info .ico{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
 .info h4{font:800 1rem var(--head);color:var(--brand);margin:0 0 6px}
 .info p{margin:0 0 8px;font-size:.96rem;max-width:90ch}
@@ -212,7 +225,8 @@ section{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:70px}
 .steps .sc.hid{background:repeating-linear-gradient(135deg,var(--surface),var(--surface) 8px,color-mix(in srgb,var(--surface) 70%,var(--line-faded)) 8px,color-mix(in srgb,var(--surface) 70%,var(--line-faded)) 16px)}
 .steps .sc .n{display:block;font:800 .72rem var(--head);color:var(--amber);letter-spacing:.1em;margin:0 0 6px}
 .steps .sc .v{display:block;font:600 .72rem var(--body);color:var(--brand-mid);margin-top:8px}
-.steps.lit .sc{opacity:1;transform:none}
+.steps .sc.on{opacity:1;transform:none}
+.steps .sc.on.now{box-shadow:0 0 0 3px var(--amber)}
 .steps .ar{flex:0 0 26px;display:flex;align-items:center;justify-content:center}
 .steps .ar svg{width:20px;height:14px}
 .steps li:last-child .ar{display:none}
@@ -459,6 +473,7 @@ footer p{margin:0 0 6px;max-width:80ch}
             <span><svg width="40" height="12" aria-hidden="true"><line x1="2" y1="6" x2="38" y2="6" stroke="var(--amber)" stroke-width="3.5"/></svg>Story route</span>
           </figcaption>
         </figure>
+        <div id="xp-stories"></div>
         <div class="info" id="xp-info"></div>
       </div>
       <aside class="side">
@@ -466,7 +481,6 @@ footer p{margin:0 0 6px;max-width:80ch}
         <div class="detail" id="xp-detail" aria-live="polite"></div>
       </aside>
     </div>
-    <div id="xp-stories"></div>
   </section>
 
   <!-- FULL MAP -->
@@ -514,13 +528,13 @@ footer p{margin:0 0 6px;max-width:80ch}
   <section id="findings" aria-labelledby="fd-h">
     <p class="eyebrow">Answers to the core questions</p>
     <h2 id="fd-h">Where information is abundant, and where it disappears.</h2>
-    <p class="intro">Information is abundant when multiple parts of the pathway can be identified and verified. It is limited when key parts are missing, private, self-reported, or can’t be verified. Tiers are relative and qualitative; select one to open its pathway.</p>
+    <p class="intro"><b>By “information” we mean records or evidence that link each step of a puppy’s path, from its parent dogs to the household.</b> Some of it is <b>documented</b>: paperwork that proves a step, like a pet store’s sale records or a health certificate. Some is <b>verbal only</b>: what someone says, like a flipper’s claim about where a puppy came from, with nothing to check it against. The levels below are relative and qualitative; select a pathway to open it.</p>
     <div class="spectrum reveal">
       <div class="tiers" id="spec"></div>
       <div class="spec-bar"></div>
       <div class="spec-ends"><span>← Information limited</span><span>Information abundant →</span></div>
       <div class="ab">
-        <div class="hi"><h4>Most abundant</h4><p>Multiple parts of the pathway can be identified and verified.</p><ul><li>Pet stores</li><li>Online marketplaces</li><li>Shelter and rescue records</li><li>USDA-licensed facilities</li><li>Breeder pages</li></ul></div>
+        <div class="hi"><h4>Most abundant</h4><p>Multiple parts of the pathway can be identified and verified.</p><ul><li>Pet stores</li><li>Online marketplaces</li><li>Shelter and rescue records</li><li>USDA-licensed facilities</li><li>Breeder pages</li></ul><p class="caveat">Abundant isn’t the same as accessible: most of these records are held privately, and the USDA doesn’t share records on individual animals.</p></div>
         <div class="lo"><h4>Limited</h4><p>Key parts are missing, private, self-reported, or unverifiable.</p><ul><li>Community breeders</li><li>Private rehoming</li><li>Puppy flippers</li><li>Closed social media groups</li><li>Unknown transfer sources</li></ul></div>
       </div>
     </div>
@@ -535,13 +549,14 @@ footer p{margin:0 0 6px;max-width:80ch}
   <!-- NEXT -->
   <section id="next" aria-labelledby="nx-h">
     <p class="eyebrow">Going beyond the ecosystem map</p>
-    <h2 id="nx-h">From map to measurement.</h2>
+    <h2 id="nx-h">Where this pilot points next.</h2>
+    <p class="intro">This was a small pilot. The map doesn’t measure the ecosystem; it shows what’s worth measuring, and where the information to do it could come from. These are the next steps it points to.</p>
     <div class="road4">
       <div class="nx reveal"><div class="n">01</div><h4>Validate &amp; identify</h4><p>Review the pathways with breeders, shelters, rescues, pet stores, veterinarians, animal control, and other local partners to confirm what is accurate and find where the original source is still hard to trace.</p></div>
       <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
       <div class="nx reveal"><div class="n">02</div><h4>Data source inventory</h4><p>List what information can be collected from permits, USDA records, shelters, health certificates, online marketplaces, social media, and interviews.</p></div>
       <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
-      <div class="nx reveal"><div class="n">03</div><h4>Measuring</h4><p>Once pathways are validated, estimate how many puppies may move through each part of the Tampa Bay ecosystem.</p></div>
+      <div class="nx reveal"><div class="n">03</div><h4>Guide measurement</h4><p>Use the validated pathways to decide what’s worth counting in Tampa Bay, and which partners or existing data could supply estimates of how many puppies move through each part.</p></div>
       <div class="fw-arrow"><svg viewBox="0 0 46 24"><line x1="2" y1="12" x2="34" y2="12"/><path d="M32,5 L44,12 L32,19 Z"/></svg></div>
       <div class="nx reveal"><div class="n">04</div><h4>Create a roadmap</h4><p>Build an easy-to-follow roadmap for mapping ecosystems in other communities, gathering more accurate information on puppy movement across the nation.</p></div>
     </div>
@@ -573,17 +588,17 @@ const PATHS = {
   name:"Pet store", tag:"Large-scale breeder → Pet store → Consumer",
   summary:"The consumer may only see the pet store. To find the puppy’s origin, we must trace the pathway beyond the store.",
   info:4, infoLabel:"Abundant",
-  infoText:["Information may be more abundant in the pet store pathway because transportation and sales can create additional records. These records can make it easier to trace a puppy back to its original breeder.","Pet stores in Pinellas County are also required to source puppies from qualifying USDA-licensed facilities. Researchers could compare records from the breeder, broker, transporter, pet store, health certificate, and USDA database to verify the puppy’s pathway."],
+  infoText:["Information may be more abundant in the pet store pathway because transportation and sales can create additional records. These records can make it easier to trace a puppy back to its original breeder.","Pet stores in Pinellas County are also required to source puppies from qualifying USDA-licensed facilities. Licensed breeders, brokers and transporters keep their own records, and there are sale records, veterinary records and the Florida health certificate. Because these records exist, the pathway can be traced in principle.","Abundant isn’t the same as accessible, though. These records are held privately by each business and vet, and the USDA doesn’t share records on individual animals. A licensed breeder could also sell through an unlicensed or illegal broker or transporter, which leaves a gap."],
   cols:["Produced","Marketed or moved","Placed","Household"],
   nodes:{
    origin:{c:0,r:.5,t:LS,s:LSsub,k:"origin",n:"Large-scale Amish breeders and large-scale English breeders, both out of state. Puppies are typically born in a kennel system."},
    broker:{c:1,r:0,t:"Broker",s:"Buys and resells",n:"A broker is a separate entity. They buy from the breeder and sell to the pet store. They do not usually sell directly to a consumer."},
-   trans:{c:1,r:1,t:"Transporter / flight nanny",s:"Third-party delivery",n:"Some breeders will not sell to a broker and sell directly to the pet store. A transporter is hired as a third party (especially for the Amish) to deliver puppies. Ground transport can carry more than two puppies. Flight nannies can carry two at most."},
+   trans:{c:1,r:1,t:"Transporter / flight nanny",s:"Third-party delivery",n:"Some breeders will not sell to a broker and sell directly to the pet store. A transporter is hired as a third party (especially for the Amish) to deliver puppies. A flight nanny is limited by the airline, usually to two puppies; ground transport can carry many puppies at once."},
    store:{c:2,r:.5,t:"Pet store",s:"Pinellas County",n:"Puppies can be sold in pet stores in Pinellas County but not in Hillsborough. Pinellas pet stores are required to source puppies from qualifying USDA-licensed facilities."},
    home:{c:3,r:.5,t:"Consumer",s:"“From a pet store.”",k:"home",n:"“I got a puppy from a pet store.” The consumer may only see the pet store."}
   },
   edges:[["origin","broker"],["origin","trans"],["broker","trans"],["broker","store"],["trans","store"],["store","home"]],
-  routes:[{label:"Play Milo’s journey",story:"milo",path:["origin","broker","trans","store","home"]}]
+  routes:[{label:"Play: breeder → pet store → consumer",dog:"Milo",story:"milo",path:["origin","broker","trans","store","home"]}]
  },
  online:{
   name:"Online & direct", tag:"Large-scale (Amish & English, out of state) → Direct to consumer, no pet store",
@@ -595,12 +610,12 @@ const PATHS = {
    origin:{c:0,r:1,t:LS,s:LSsub,k:"origin",n:"Large-scale Amish and English breeders, out of state. Large-scale in-state breeders can follow the same path, with the option of connecting organically without any web service."},
    platform:{c:1,r:0,t:"Online puppy sale platform",s:"Marketplace listing",n:"A new actor in the ecosystem. Large-scale breeders use online puppy sale platforms to move puppies."},
    site:{c:1,r:1,t:"Breeder’s website",s:"Direct listing",n:"Amish and English breeders can also use local advertisements, newspaper classifieds, and roadside signs, though those don’t reach an out-of-state consumer."},
-   trans:{c:1,r:2,t:"Transporter / flight nanny",s:"Paid by consumer or breeder",n:"Hired as a third party (especially for the Amish). The consumer can pay the transporter directly, or pay the breeder an additional fee to arrange it. Ground transport: more than two puppies. Flight nannies: two at most."},
+   trans:{c:1,r:2,t:"Transporter / flight nanny",s:"Paid by consumer or breeder",n:"Hired as a third party (especially for the Amish). The consumer can pay the transporter directly, or pay the breeder an additional fee to arrange it. A flight nanny is limited by the airline, usually to two puppies; ground transport can carry many at once."},
    direct:{c:2,r:.5,t:"Consumer buys direct",s:"Fly in or drive to pick up",n:"A consumer could fly to the breeder’s state and buy directly, often meeting at a designated pick-up area. Anecdote: while visiting Iowa for the breeder tour of Amish facilities, Janel spoke with a hotel employee near the airport who speaks with one or two people a week who fly in to buy a puppy and fly out the next day. For in-state breeders, buying direct can mean a brief drive, or the breeder meeting the consumer at home."},
    home:{c:3,r:1,t:"Consumer",s:"“From a breeder or online.”",k:"home",n:"“I got a puppy from a breeder or online.”"}
   },
   edges:[["origin","platform"],["origin","site"],["platform","trans"],["site","trans"],["platform","direct"],["site","direct"],["direct","home"],["trans","home"]],
-  routes:[{label:"Play Jimmy’s journey",story:"jimmy",path:["origin","platform","trans","home"]}]
+  routes:[{label:"Play: breeder → website → consumer",dog:"Jimmy’s puppy",story:"jimmy",path:["origin","platform","trans","home"]}]
  },
  guardian:{
   name:"Guardian homes", tag:"Breeder program → Guardian home → Consumer",
@@ -636,7 +651,7 @@ const PATHS = {
    home:{c:3,r:1.5,t:"Consumer",s:"“From a breeder or online.”",k:"home",n:"“I got a puppy from a breeder or online.”"}
   },
   edges:[["origin","site"],["origin","platform"],["origin","wom"],["site","direct"],["platform","direct"],["wom","direct"],["platform","trans"],["site","trans"],["direct","home"],["trans","home"]],
-  routes:[{label:"Play Allie’s journey",story:"allie",path:["origin","wom","direct","home"]}]
+  routes:[{label:"Play: breeder → word of mouth → consumer",dog:"Allie’s puppy",story:"allie",path:["origin","wom","direct","home"]}]
  },
  niche:{
   name:"Niche", tag:"Niche breeder (in-state & out-of-state) → Consumer",
@@ -655,7 +670,7 @@ const PATHS = {
    home:{c:3,r:2,t:"Consumer",s:"Family, agency, or handler",k:"home",n:"“Consumer” is used loosely here. Sometimes it is a government agency, and the dog lives with its handler. After training, a dog can be integrated into a family as a service dog."}
   },
   edges:[["origin","site"],["origin","platform"],["origin","wom"],["origin","trans"],["origin","foster"],["site","direct"],["platform","direct"],["wom","direct"],["trans","home"],["foster","home"],["direct","home"]],
-  routes:[{label:"Play Jody’s journey",story:"jody",path:["origin","wom","direct","home"]}]
+  routes:[{label:"Play: breeder → referral → consumer",dog:"Jody’s puppy",story:"jody",path:["origin","wom","direct","home"]}]
  },
  fashion:{
   name:"Fashion", tag:"Fashion breeder (in-state & out-of-state) → Consumer",
@@ -672,7 +687,7 @@ const PATHS = {
    home:{c:3,r:1,t:"Consumer",s:"Family pet or breeding rights",k:"home",n:"Price can depend on whether the buyer wants a family pet or breeding rights."}
   },
   edges:[["origin","social"],["origin","shows"],["shows","social"],["social","direct"],["shows","direct"],["social","trans"],["direct","home"],["trans","home"]],
-  routes:[{label:"Play Jordan’s journey",story:"jordan",path:["origin","shows","social","direct","home"]}]
+  routes:[{label:"Play: breeder → social media → consumer",dog:"Jordan’s puppy",story:"jordan",path:["origin","shows","social","direct","home"]}]
  },
  community:{
   name:"Community", tag:"Community breeder → Consumer or Shelter",
@@ -689,7 +704,7 @@ const PATHS = {
    home:{c:3,r:1,t:"Consumer",s:"Friend, family, neighbor, adopter",k:"home",n:"The household may know the breeder personally, or only know the shelter."}
   },
   edges:[["intent","gives"],["intent","sells"],["unint","gives"],["unint","sells"],["intent","shelter"],["unint","shelter"],["gives","home"],["sells","home"],["shelter","home"]],
-  routes:[{label:"Play Marcus’s litter",story:"marcus",path:["unint","gives","home"]},{label:"…and the puppies he surrendered",path:["unint","shelter","home"]}]
+  routes:[{label:"Play: litter → friends and neighbors",dog:"Marcus’s puppies",story:"marcus",path:["unint","gives","home"]},{label:"…and the puppies surrendered to a shelter",dog:"Marcus’s puppies",path:["unint","shelter","home"]}]
  },
  shelter:{
   name:"Shelter & rescue", tag:"Any source → Shelter or rescue → Adopting family",
@@ -708,7 +723,7 @@ const PATHS = {
    home:{c:3,r:.3,t:"Consumer",s:"Family adopts puppy",k:"home",n:"“I adopted my puppy from the shelter.”"}
   },
   edges:[["source","initial"],["initial","shelter"],["unknown","aco","lost"],["unknown","samaritan","lost"],["aco","other"],["aco","shelter"],["samaritan","shelter"],["initial","other"],["other","shelter"],["shelter","home"]],
-  routes:[{label:"Play Jane’s puppy (unknown origin)",story:"jane",path:["unknown","aco","other","shelter","home"]},{label:"Play Susie’s puppy (known origin)",story:"susie",path:["source","initial","other","shelter","home"]}]
+  routes:[{label:"Play: unknown origin → shelter",dog:"Jane’s puppy",story:"jane",path:["unknown","aco","other","shelter","home"]},{label:"Play: known origin → shelter",dog:"Susie’s puppy",story:"susie",path:["source","initial","other","shelter","home"]}]
  },
  rehoming:{
   name:"Rehoming", tag:"First home → Rehoming network → New home",
@@ -727,7 +742,7 @@ const PATHS = {
    ret:{c:3,r:2,t:"Return to breeder",s:"Back to the source",n:"Some puppies go back to the breeder they came from."}
   },
   edges:[["source","initial"],["initial","social"],["initial","dc"],["initial","biz"],["social","newhome"],["dc","newhome"],["biz","newhome"],["initial","shelter"],["initial","ret"]],
-  routes:[{label:"Play Hunter’s journey",story:"kent",path:["source","initial","social","newhome"]}]
+  routes:[{label:"Play: first home → Facebook → new home",dog:"Hunter",story:"kent",path:["source","initial","social","newhome"]}]
  },
  flipper:{ isNew:true,
   name:"Puppy flipper", tag:"Any bucket → Flipper → Consumer",
@@ -745,19 +760,19 @@ const PATHS = {
    home:{c:3,r:1,t:"Consumer",s:"Origin unknown to them",k:"home",n:"The consumer usually can’t learn where the puppy came from. The line ends at the flipper."}
   },
   edges:[["community","ads"],["small","ads"],["small","rehome"],["large","rehome"],["ads","flipper"],["rehome","flipper"],["flipper","home","partial"]],
-  routes:[{label:"Play a flipped puppy",story:"flipper",path:["large","rehome","flipper","home"]},{label:"…or one bought off Craigslist",path:["community","ads","flipper","home"]}]
+  routes:[{label:"Play: pet store puppy → flipper → buyer",dog:"A flipped puppy",story:"flipper",path:["large","rehome","flipper","home"]},{label:"…or one bought off Craigslist",path:["community","ads","flipper","home"]}]
  },
  research:{ isNew:true,
   name:"Research facility", tag:"Research facility → Shelter or direct adoption → Consumer",
   summary:"Dogs bred for research, often beagles, can be adopted out when a facility closes or retires them. Most go through shelters, but some facilities adopt directly to the public. The source sits outside the original breeder buckets.",
   info:0, infoLabel:"Not yet assessed",
-  infoText:["When a large beagle research facility was shut down, the dogs were sent to shelters and adopted out from there, so most of these dogs join the existing shelter pathway. A few went straight to people from the facility.","Some research facilities, such as a lab at Davis, adopt dogs directly to the public: an adoption, but not from a shelter. This pipeline is closing completely: in at least one state, new legislation bans breeding beagles for research and using them in research."],
+  infoText:["When a large beagle research facility was shut down, the dogs were sent to shelters and adopted out from there, so most of these dogs join the existing shelter pathway. A few went straight to people from the facility.","Some research facilities adopt dogs directly to the public: an adoption, but not from a shelter. This pipeline is shrinking."],
   cols:["Produced","Moved","Placed","Household"],
   nodes:{
    lab:{c:0,r:.5,t:"Research facility",s:"Often beagles",k:"origin",n:"Some research facilities breed and keep dogs, often beagles. This is a source outside the original breeder buckets."},
    transfer:{c:1,r:0,t:"Sent to shelters",s:"Facility closure or release",n:"When a large beagle research facility was shut down, the dogs were sent to shelters rather than adopted out directly."},
    shelter:{c:2,r:0,t:"Shelter adoption",s:"Joins the shelter pathway",n:"From here these dogs follow the shelter and rescue pathway."},
-   direct:{c:2,r:1,t:"Direct adoption",s:"From the facility",n:"Some labs, such as one at Davis, adopt directly to the public. In at least one state, new legislation bans breeding beagles for research and using them in research, so this pipeline is closing completely."},
+   direct:{c:2,r:1,t:"Direct adoption",s:"From the facility",n:"Some research facilities adopt directly to the public. This pipeline is shrinking."},
    home:{c:3,r:.5,t:"Consumer",s:"“From a research lab.”",k:"home",n:"The household may know the dog came from research, whether it was adopted from a shelter or directly."}
   },
   edges:[["lab","transfer"],["transfer","shelter"],["shelter","home"],["lab","direct"],["direct","home"]],
@@ -798,14 +813,14 @@ const PATHS = {
   routes:[{label:"Play: found and kept",path:["unknown","found","home"]},{label:"Play: a found mom and litter",path:["unknown","litter","vet","home"]},{label:"Play: owner doesn’t want it back",path:["unknown","owner","private","home"]}]
  },
  norights:{ isNew:true,
-  name:"Breeding without rights", tag:"Niche breeder → Pet-only buyer → Small-scale or community breeder",
-  summary:"Many breeders sell puppies without breeding rights, but some buyers breed anyway. They may not follow the breeding standards a niche breeder, or a small-scale breeder of that breed, would follow, so the work behind the lineage is lost.",
+  name:"Breeding without “breeding rights”", tag:"Niche breeder → Pet-only buyer → Small-scale or community breeder",
+  summary:"Many breeders sell puppies without “breeding rights”: the purchase agreement says the buyer won’t breed the dog. Some buyers breed anyway. They may not follow the standards a niche breeder, or a small-scale breeder of that breed, would follow, so the work behind the lineage is lost.",
   info:1, infoLabel:"Limited",
-  infoText:["Breeding without rights moves the buyer into another breeder bucket. They might become a small-scale breeder, or a community breeder; the niche-to-community example from the team’s discussion is one case. Either way, the niche breeder’s distinct lineage is lost.","That breaks the trace back to an original origin in terms of breeding lineage. The original breeder may hold the parent dog’s records, but the new litters sit outside that program and its standards."],
+  infoText:["“Breeding rights” is breeders’ own term. It means permission, written into the purchase agreement, to breed the dog. Without it, the buyer agrees not to breed. It’s a civil contract between breeder and buyer, not a legal right, and niche breeders as well as some small-scale breeders use it.","Niche breeders breed for a specific lineage and purpose, such as show, sport or service. A buyer who breeds without “breeding rights” isn’t working within that lineage or its standards, so they move into another breeder bucket. They might become a small-scale breeder, or a community breeder; the niche-to-community example from the team’s discussion is one case. Either way, the niche breeder’s distinct lineage is lost.","That breaks the trace back to an original origin in terms of breeding lineage. The original breeder may hold the parent dog’s records, but the new litters sit outside that program and its standards."],
   cols:["Original breeder","Buyer","New breeder bucket","Household"],
   nodes:{
-   orig:{c:0,r:.5,t:"Niche breeder",s:"Sells pet-only",k:"origin",n:"The niche breeder sells the puppy without breeding rights, and carries a distinct lineage and breeding standards."},
-   buyer:{c:1,r:.5,t:"Pet-only buyer",s:"Breeds anyway",n:"The buyer breeds the dog despite having no breeding rights, and may not follow the breed’s standards."},
+   orig:{c:0,r:.5,t:"Niche breeder",s:"Sells pet-only",k:"origin",n:"The niche breeder sells the puppy without “breeding rights”: the purchase agreement says the buyer won’t breed it. Niche breeders breed for a specific lineage and purpose, such as show, sport or service."},
+   buyer:{c:1,r:.5,t:"Pet-only buyer",s:"Breeds anyway",n:"The buyer breeds the dog anyway, against the purchase agreement, and may not follow the breed’s standards."},
    ss:{c:2,r:0,t:"Small-scale breeder",s:"New bucket, lineage lost",k:"origin",n:"The buyer may become a small-scale breeder. The niche breeder’s lineage and work are lost."},
    cb:{c:2,r:1,t:"Community breeder",s:"New bucket, lineage lost",k:"origin",n:"Or they may become a community breeder, as in the example from the team’s discussion. Either way, the distinct lineage is lost."},
    home:{c:3,r:.5,t:"Consumer",s:"Buys from the new breeder",k:"home",n:"The household sees a small-scale or community breeder, not the niche program the parent came from. The lineage can’t be traced back."}
@@ -818,43 +833,43 @@ const PATHS = {
 const PORDER = ["petstore","online","guardian","small","niche","fashion","community","shelter","rehoming","flipper","research","rescueresale","found","norights"];
 
 const STORIES = {
- milo:{title:"Pet store puppy purchase", who:"Maria & Milo",
+ milo:{dog:"Milo", title:"Pet store puppy purchase", who:"Maria & Milo",
   steps:[["Milo is born in a commercial breeding facility outside Florida.","h"],["A broker buys Milo and several other puppies from the facility.","h"],["Milo and other puppies are transported to Florida.","h"],["Milo is delivered to a puppy store in Pinellas County.","h"],["Maria sees a “puppies for sale” sign on her way home.","s"],["She visits the store and meets a cream-colored puppy who looks just like her childhood dog.","s"],["Maria completes the paperwork and payment, then brings Milo home.","s"]],
   text:["Maria has been thinking about getting a Pomeranian for months. A few months ago, Maria lost her mom, and growing up, her mom always had a Pomeranian. Maria remembered seeing a person spinning a sign that said “puppies for sale” on her drive home.","One Saturday, she decided to visit that pet store in Pinellas County. Right as she walked in, she saw a cream-colored puppy named Milo. Milo looked just like her childhood dog that her mother loved! Maria fell in love instantly. The store provided basic information about the puppy, like the cost and steps needed to purchase him. Maria completed the necessary steps and brought Milo home that same day.","From Maria’s perspective, Milo came from the pet store. But Milo’s journey started much earlier. Milo was born at a commercial breeding facility outside Florida. The breeder sold the puppy through a broker that works with this pet store. A transporter then moved Milo to Florida, where he arrived at the Pinellas County pet store and was offered for sale."],
   moral:"Maria only interacted with the pet store. She may never meet the breeder, broker, or transporter who were part of Milo’s journey."},
- jimmy:{title:"Large-scale direct buy", who:"Jimmy",
+ jimmy:{dog:"Jimmy’s puppy", title:"Large-scale direct buy", who:"Jimmy",
   steps:[["Puppy is born in an alleged commercial breeding facility.","h"],["Breeder posts puppies on a puppy sale website.","h"],["Jimmy looks online for a small dog that can travel with him.","s"],["He finds a puppy website and buys a Miniature Schnauzer.","s"],["A flight nanny brings the puppy across the country.","s"],["The flight nanny meets Jimmy and hands over the puppy.","s"],["Jimmy brings his new travel companion home.","s"]],
   text:["Jimmy was looking for a small dog that could travel with him. His job required frequent travel, and he wanted a companion who could comfortably fly with him. Knowing size would be important, he eventually decided on a Miniature Schnauzer.","He found a puppy-selling website where he could search for the breed. He read the breeder’s biography, which described a farm where the breeder raised puppies. The website also guaranteed that puppies sold through the site did not come from “puppy mills.” Feeling comfortable, Jimmy completed the purchase entirely through the website and paid for a flight nanny to deliver the puppy.","From Jimmy’s perspective, finding his puppy was a straightforward online experience. Behind that simple transaction were several people and systems: the breeder raised the puppy on a farm, the online marketplace connected Jimmy with the breeder and facilitated the sale, and a flight nanny transported the puppy across the country."],
   moral:"Jimmy got the travel companion he wanted, while many of the connections that made that journey possible remained behind the scenes."},
- allie:{title:"Small-scale puppy story", who:"Allie",
+ allie:{dog:"Allie’s puppy", title:"Small-scale puppy story", who:"Allie",
   steps:[["Allie’s best friend breeds Chihuahuas on a small scale, inside her home.","s"],["A new litter is born and Allie falls for one puppy.","s"],["The breeder, who normally sells, gives Allie the puppy at no cost.","s"],["Allie gets veterinary records, but no pedigree or lineage paperwork.","s"],["Allie picks up the puppy at the breeder’s house.","s"]],
   text:["Allie was not looking for a puppy. Her best friend bred Chihuahuas on a small scale and raised the dogs and puppies inside her home. When a new litter was born, Allie quickly fell in love with one puppy in particular.","Her friend normally sold the puppies, but this time she gave the puppy to Allie at no cost. The breeder selected dogs mainly based on size and color and did not maintain extensive genetic or family-lineage records.","Allie did not receive pedigree or breeder-lineage paperwork, but she did receive the puppy’s veterinary records from each visit."],
   moral:"Because Allie personally knew the breeder, she knew where the puppy was born and raised, even though formal breeding records were limited."},
- jody:{title:"Niche puppy story", who:"Jody",
+ jody:{dog:"Jody’s puppy", title:"Niche puppy story", who:"Jody",
   steps:[["Jody researches a sled-dog breed for ski-joring and contacts its national association.","s"],["She drives 16+ hours to meet a first breeder with 12 dogs in the home.","s"],["She flies to meet a second breeder at a separate event.","s"],["The association connects her to a planned litter; she interviews and gives references.","s"],["A year later the puppy is born. Jody flies across the country to bring him home.","s"],["Today he’s a ski-joring and mushing dog.","s"]],
   text:["Jody had been looking for a puppy to join her in ski-joring, a recreational sport that combines cross-country skiing with a dog pulling from the front. She researched a breed known for sled-dog sports and reached out to the breed’s national association, which explained she would need to meet several breeders before being considered.","After meeting Jody and learning about her plans, both breeders gave positive feedback to the association. The association then connected her with a breeder planning an upcoming litter. Jody completed an interview, provided references, and received recommendations from the two breeders she had already met.","From Jody’s perspective, getting her puppy involved a long process of relationships, travel, conversations, and recommendations, shaped by the breeder, a breed association, and other breeders who helped decide whether she was the right home."],
   moral:"A very different pathway to puppy ownership: the relationship between buyer, breeders, and breed community begins long before a puppy is born."},
- jordan:{title:"Fashion breeder story", who:"Jordan",
+ jordan:{dog:"Jordan’s puppy", title:"Fashion breeder story", who:"Jordan",
   steps:[["Jordan sees a post for a car show that also features a Bully breed show.","s"],["He clicks a tagged breeder profile with a large following.","s"],["He DMs about an advertised puppy; the conversation moves to the phone.","s"],["He chooses breeding rights over pet-only pricing.","s"],["The breeder hand-delivers the puppy to Jordan’s home.","s"],["Jordan never visits the breeding facility.","h"]],
   text:["Jordan wanted something he could build with his family, to teach his children responsibility and work ethic. He already followed social media creators who built custom cars, so a post about a car show featuring a Bully breed show caught his attention.","The breeder he found posted new litters, shared videos from breed-specific shows, talked openly about selling puppies as a full-time business, and shared how others could build a business in the same space. Jordan began to see the puppy as the start of something his family could grow.","The puppy was outside Tampa Bay but within driving distance. The breeder viewed hand delivery as an important part of building relationships with buyers who planned to breed. Jordan’s decision was based largely on the breeder’s social media presence, reputation, dogs, and involvement in the breed community."],
   moral:"Social media can create interest, build trust, advertise puppies, connect buyers and breeders, and introduce new people to breeding, often outside traditional AKC systems."},
- marcus:{title:"Community breeder story", who:"Marcus",
+ marcus:{dog:"Marcus’s puppies", title:"Community breeder story", who:"Marcus",
   steps:[["Marcus means to spay his dog, but the cost is too much and low-cost clinics are booked for weeks.","s"],["His dog becomes pregnant.","s"],["A friend, a neighbor, and a family member each take a puppy.","s"],["He surrenders the remaining puppies to a local shelter.","s"]],
   text:["Marcus never planned to have a litter of puppies. He had been meaning to get his dog spayed, but the cost was more than he could manage, and the low-cost clinics he called were booked for weeks. Before he could get an appointment, his dog became pregnant.","When the puppies were old enough, Marcus found homes for several through people he already knew. These placements happened through conversations and trust, not through a breeder website or formal sales process. He contacted a local shelter and surrendered the remaining puppies."],
   moral:"Community breeding can begin without a plan or business goal, and one litter can move through several pathways at the same time."},
- jane:{title:"Shelter story: unknown origin", who:"Jane",
+ jane:{dog:"Jane’s puppy", title:"Shelter story: unknown origin", who:"Jane",
   steps:[["Origin unknown.","h"],["Puppy is listed as a stray at a rural Florida shelter.","t"],["Puppy is transferred to the Humane Society.","t"],["Jane stops by just to look, and a puppy catches her attention.","s"],["After a short application and fee, Jane adopts the same day.","s"]],
   text:["Jane stopped by the Humane Society just to look. One puppy caught her attention right away, and within minutes she knew she wanted to take that puppy home. Staff explained that the puppy needed to be adopted that same day. After a short application, Jane paid the fee and the puppy went home with her.","Before leaving, Jane asked where the puppy had come from. The Humane Society explained that the puppy had been transferred from a more rural Florida shelter, where it had been listed as a stray."],
   moral:"For Jane, the story began at the Humane Society. Because the puppy entered as a stray and then moved through a transfer, there is no clear way to identify who bred it or where it was born."},
- susie:{title:"Shelter story: known origin", who:"Susie",
+ susie:{dog:"Susie’s puppy", title:"Shelter story: known origin", who:"Susie",
   steps:[["An accidental litter: spay cost and clinic waits delay the owner.","h"],["Several puppies go to friends and neighbors.","h"],["The rest are surrendered to the local municipal shelter.","t"],["One puppy is transferred to the Humane Society.","t"],["Susie adopts her the same day.","s"]],
   text:["Susie stopped by the Humane Society just to look. When she saw a group of puppies in the kennel area, one immediately caught her attention. After a short application, she paid the fee and took the puppy home that same day.","When Susie asked where the puppy came from, staff explained it had been transferred from the local municipal shelter. Unlike a stray intake, this puppy entered through an owner surrender, so more of its history was known: it came from an accidental litter whose owner couldn’t place every puppy."],
   moral:"Same Humane Society, very different trail: the owner surrender record carries the history back to the origin."},
- flipper:{title:"Puppy flipper story", who:"A friend of a friend",
+ flipper:{dog:"A flipped puppy", title:"Puppy flipper story", who:"A friend of a friend",
   steps:[["A puppy is bought from a pet store.","h"],["The owner can’t keep it and rehomes it cheaply.","h"],["A flipper buys the puppy.","h"],["The flipper resells it for double the price.","s"],["The buyer takes the puppy home, knowing only the flipper.","s"]],
   text:["Janel heard this one first-hand. One of her friend’s close friends flipped puppies, and it ended their friendship: her friend thought it sounded shady.","The flipper bought puppies off Craigslist, or from people who were rehoming a puppy, such as owners who had bought from a pet store and couldn’t keep it. She paid little, then sold the puppy for double."],
   moral:"The flipper isn’t breeding. They’re an intermediary, like a broker. But nothing ties the buyer back to the source."},
- kent:{title:"Rehoming story", who:"Kent & Hunter",
+ kent:{dog:"Hunter", title:"Rehoming story", who:"Kent & Hunter",
   steps:[["Kent, in Pinellas County, gets Hunter from a breeder elsewhere in Florida.","s"],["Hunter grows too large for Kent’s apartment and lifestyle.","s"],["Kent posts on Facebook; friends share and tag others.","s"],["Someone offers to take Hunter.","s"],["Kent shares vet records, but no longer has the breeder paperwork.","s"],["They meet in person to exchange ownership.","s"]],
   text:["Kent lives in Pinellas County and got a puppy named Hunter from a breeder elsewhere in Florida. At first, Hunter seemed like a good fit, but he grew quickly and Kent realized he would become too large for his apartment and lifestyle.","Kent posted publicly on Facebook that Hunter needed a new home. Friends shared the post and helped spread the word. Eventually someone offered to take Hunter. Kent shared Hunter’s veterinary records, but no longer had the original paperwork from the breeder."],
   moral:"Hunter’s new owner may only know Kent, one more point in the journey, not the original source."}
@@ -921,7 +936,9 @@ function buildGraph(svg, cfg) {
   el("circle", {r:13}, marker);
   el("ellipse", {cx:0, cy:3, rx:4.4, ry:3.6, class:"paw"}, marker);
   [[-4.8,-2.4],[-1.7,-5.3],[1.7,-5.3],[4.8,-2.4]].forEach(([x,y]) => el("circle", {cx:x, cy:y, r:1.8, class:"paw"}, marker));
+  const mlab = el("g", {class:"mlabel"}, marker), mrect = el("rect", {y:-42, height:20, rx:10}, mlab), mtext = el("text", {y:-28, "text-anchor":"middle"}, mlab);
   return {svg, P, edges, nodes, marker, uid,
+    setLabel(name) { mtext.textContent = name || ""; mlab.style.display = name ? "" : "none"; if (name) { const w = mtext.getComputedTextLength() + 18; mrect.setAttribute("x", -w/2); mrect.setAttribute("width", w); } },
     setMarker(x, y, show = true) { marker.setAttribute("transform", `translate(${x},${y})`); marker.setAttribute("opacity", show ? "1" : "0"); },
     edgeOn(k, on) { const e = edges[k]; if (!e) return; e.base.classList.toggle("on", on); e.base.setAttribute("marker-end", `url(#${uid}${on ? "a" : "r"})`); if (e.flow) e.flow.classList.toggle("on", on); },
     clear() { for (const k in edges) { this.edgeOn(k, false); edges[k].base.classList.remove("dim"); edges[k].flow && edges[k].flow.classList.remove("dim"); } for (const id in nodes) nodes[id].classList.remove("on","dim","sel"); }
@@ -942,6 +959,7 @@ function animateAlong(path, onFrame, ms) {
 }
 
 /* ================= EXPLORER ================= */
+const PAW = `<svg class="pawicon" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="12" fill="var(--amber)"/><ellipse cx="0" cy="3" rx="4.6" ry="3.8" fill="#fff"/><circle cx="-5" cy="-2.5" r="1.9" fill="#fff"/><circle cx="-1.8" cy="-5.6" r="1.9" fill="#fff"/><circle cx="1.8" cy="-5.6" r="1.9" fill="#fff"/><circle cx="5" cy="-2.5" r="1.9" fill="#fff"/></svg>`;
 const tabs = $("#tabs");
 let cur = null, G = null, playing = false, runId = 0;
 PORDER.forEach((k, i) => {
@@ -970,10 +988,10 @@ function selectPath(k, opts = {}) {
   }
   $("#xp-card").innerHTML = `<p class="flowtag">${p.tag}</p><h3>${p.name}</h3><p>${p.summary}</p>
     <div class="meter-l">Information <span>${p.infoLabel}</span></div>${meter(p.info)}
-    <div class="btns">${p.routes.map((r, i) => `<button type="button" class="btn${i ? " secondary" : ""}" data-r="${i}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,1 L11,6 L2,11 Z" fill="currentColor"/></svg>${r.label}</button>`).join("")}</div>`;
+    <div class="btns">${p.routes.map((r, i) => `<button type="button" class="btn${i ? " secondary" : ""}" data-r="${i}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,1 L11,6 L2,11 Z" fill="currentColor"/></svg>${r.label}</button>`).join("")}</div>${p.routes.some(r => r.story) ? `<p class="pawhint">${PAW}<span>The paw is ${STORIES[p.routes.find(r => r.story).story].dog}. ${p.routes.filter(r => r.story).length > 1 ? "Their stories are" : "The full story is"} right under the map.</span></p>` : ""}`;
   $("#xp-card").querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => play(+b.dataset.r)));
   $("#xp-detail").innerHTML = `<p class="hint">Select any stop on the map to see who they are and what they do.</p>`;
-  $("#xp-info").innerHTML = `<div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5,2 h9 l4,4 v14 h-13 z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8,10 h7 M8,13.5 h7 M8,17 h4" stroke="#fff" stroke-width="1.6"/></svg></div><div><h4>Where the information is: ${p.infoLabel.toLowerCase()}</h4>${p.infoText.map(t => `<p>${t}</p>`).join("")}</div>`;
+  $("#xp-info").innerHTML = `<div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5,2 h9 l4,4 v14 h-13 z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8,10 h7 M8,13.5 h7 M8,17 h4" stroke="#fff" stroke-width="1.6"/></svg></div><div><h4>Where the information is: ${p.infoLabel.toLowerCase()}</h4>${p.infoText.map(t => `<p>${t}</p>`).join("")}<p class="infodef"><b>Information</b> here means records or evidence that link each step from the parent dogs to the household: documented (paperwork that proves it) or verbal only (someone’s word).${tierOf(k) ? ` <b>${tierOf(k)}:</b> ${TIER_DEF[tierOf(k)]}` : ""}</p></div>`;
   const ss = [...new Set(p.routes.map(r => r.story).filter(Boolean))];
   $("#xp-stories").innerHTML = ss.map(s => storyHTML(s)).join("");
   if (opts.scroll) $("#pathways").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
@@ -981,8 +999,8 @@ function selectPath(k, opts = {}) {
 }
 function storyHTML(id) {
   const s = STORIES[id];
-  return `<article class="story" id="story-${id}"><div class="story-h"><div><p class="eyebrow" style="margin:0 0 4px">Story</p><h3>${s.title}</h3></div><span class="who">${s.who}</span></div>
-  <ol class="steps">${s.steps.map(([t, v], i) => `<li><div class="sc${v === "h" ? " hid" : ""}"><span class="n">${String(i+1).padStart(2,"0")}</span>${t}<span class="v">${VIS[v]}</span></div><div class="ar"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1,7 H14" stroke="var(--line-rest)" stroke-width="2"/><path d="M12,2 L19,7 L12,12 Z" fill="var(--amber)"/></svg></div></li>`).join("")}</ol>
+  return `<article class="story" id="story-${id}"><div class="story-h"><div><p class="eyebrow" style="margin:0 0 4px">Story</p><h3>${s.title}</h3></div><span class="dogtag">${PAW}<span>Following <b>${s.dog}</b></span></span></div>
+  <ol class="steps">${s.steps.map(([t, v], i) => `<li><div class="sc on${v === "h" ? " hid" : ""}"><span class="n">${String(i+1).padStart(2,"0")}</span>${t}<span class="v">${VIS[v]}</span></div><div class="ar"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1,7 H14" stroke="var(--line-rest)" stroke-width="2"/><path d="M12,2 L19,7 L12,12 Z" fill="var(--amber)"/></svg></div></li>`).join("")}</ol>
   <details><summary>Read the full story</summary>${s.text.map(t => `<p>${t}</p>`).join("")}</details>
   <p class="moral">${s.moral}</p></article>`;
 }
@@ -996,7 +1014,10 @@ async function play(ri) {
   const sc = $("#xp-scroller");
   const scrollTo = id => { if (sc.scrollWidth <= sc.clientWidth + 2) return; const s = G.svg.getBoundingClientRect().width / 1000; sc.scrollTo({left: G.P[id].x * s - sc.clientWidth/2, behavior: reduce ? "auto" : "smooth"}); };
   const st = r.story && document.querySelector(`#story-${r.story} .steps`);
-  if (st) st.classList.remove("lit");
+  const cards = st ? [...st.querySelectorAll(".sc")] : [];
+  const lightTo = (i, n) => { const upto = Math.max(1, Math.round((i + 1) / n * cards.length)); cards.forEach((c, j) => { c.classList.toggle("on", j < upto); c.classList.toggle("now", j === upto - 1); }); if (cards[upto - 1]) { const ol = st; ol.scrollTo({left: cards[upto - 1].parentElement.offsetLeft - ol.clientWidth / 2 + 95, behavior: reduce ? "auto" : "smooth"}); } };
+  if (st) { st.closest(".story").scrollIntoView({block:"nearest", behavior: reduce ? "auto" : "smooth"}); lightTo(0, r.path.length); }
+  G.setLabel(r.dog || "A puppy");
   { const f = G.edges[r.path[0] + ">" + r.path[1]].base.getPointAtLength(0); G.setMarker(f.x, f.y); }
   G.nodes[r.path[0]].classList.add("on"); showDetail(cur, r.path[0]); scrollTo(r.path[0]);
   await sleep(700);
@@ -1007,10 +1028,11 @@ async function play(ri) {
     await animateAlong(G.edges[key].base, pt => my === runId && G.setMarker(pt.x, pt.y));
     if (my !== runId) return;
     G.nodes[r.path[i+1]].classList.add("on"); showDetail(cur, r.path[i+1]);
+    if (st) lightTo(i + 1, r.path.length);
     await sleep(900);
   }
   if (my !== runId) return;
-  if (st) { st.classList.add("lit"); }
+  if (st) cards.forEach(c => c.classList.remove("now"));
   playing = false;
   $("#xp-card").querySelectorAll("[data-r]").forEach(b => b.disabled = false);
 }
@@ -1092,11 +1114,11 @@ const T_STORIES = {
     steps:{
       commercial:{role:"Produced", title:"Commercial breeding facility, out of state", body:"Milo was born in a kennel system outside Florida. On this pathway, origins are large-scale Amish and large-scale English breeders. No Amish breeders were identified in Tampa Bay itself.", records:["USDA license and inspection records"], vis:"hidden"},
       broker:{role:"Marketed or moved", title:"Broker", body:"A broker bought Milo and several other puppies from the facility and supplies this pet store. Brokers are separate businesses that do not usually sell to consumers directly.", records:["Purchase records between breeder, broker and store"], vis:"hidden"},
-      transporter:{role:"Marketed or moved", title:"Transporter", body:"A transporter moved Milo and other puppies into Florida. Ground transport can carry more than two puppies at once. A flight nanny carries two at most.", records:["Interstate transport records"], vis:"hidden"},
+      transporter:{role:"Marketed or moved", title:"Transporter", body:"A transporter moved Milo and other puppies into Florida. Unlike a flight nanny, who is limited by the airline (usually to two puppies), ground transport can carry many at once.", records:["Interstate transport records"], vis:"hidden"},
       petstore:{role:"Placed", title:"Pet store, Pinellas County", body:"The store gave Maria the price and the steps to buy. Puppies can be sold in Pinellas County pet stores, but not in Hillsborough County.", records:["Florida health certificate for each puppy offered for sale","Sale paperwork","Sourcing from qualifying USDA-licensed facilities"], vis:"saw"},
       maria:HOME_STEP("Maria’s home","Maria had wanted a Pomeranian like the ones her mother always kept. She saw a “puppies for sale” sign on her drive home, visited the store that Saturday, and brought Milo home the same day.")
     },
-    verdict:{kind:"found", text:"Trail reaches the origin. Records at each stop can be compared to verify the pathway: breeder, broker, transporter, store, health certificate and the USDA database."}},
+    verdict:{kind:"found", text:"Trail can reach the origin. The breeder, broker, transporter and store each keep records, and there’s the Florida health certificate, so the pathway is traceable in principle. Those records are held privately, though, and aren’t easy to get."}},
   jimmy:{person:"Jimmy", poss:"Jimmy’s", choice:"“I bought him from a website.”", who:"Jimmy’s Miniature Schnauzer", pw:"online",
     path:["farm","website","flight","jimmy"],
     segs:[{s:"partial"},{s:"doc",mode:"hv"},{s:"doc",mode:"vh"}],
@@ -1213,7 +1235,7 @@ const T_STORIES = {
     seenNote:"The adopter dealt with the facility directly, so the source is in view. Most research dogs don’t take this route: they go to shelters first.",
     steps:{
       research:{role:"Produced", title:"Research facility", body:"Some research facilities breed dogs, often beagles. When a large beagle facility was shut down, most dogs went to shelters, but a few went straight to people.", records:[], norec:"What records follow these dogs hasn’t been assessed yet.", vis:"saw"},
-      labdirect:{role:"Placed", title:"Direct adoption from the facility", body:"Some labs, such as one at Davis, adopt dogs directly to the public: an adoption, but not from a shelter. In at least one state, new legislation bans breeding beagles for research and using them in research, so this pipeline is closing completely.", records:[], norec:"Not yet assessed.", vis:"saw"},
+      labdirect:{role:"Placed", title:"Direct adoption from the facility", body:"Some research facilities adopt dogs directly to the public: an adoption, but not from a shelter. This pipeline is shrinking.", records:[], norec:"Not yet assessed.", vis:"saw"},
       labhome:HOME_STEP("The adopter’s home","A pathway outside the original buckets: the source is a research facility, not a breeder.")
     },
     verdict:{kind:"found", text:"The source is known: the facility itself. How complete its records are hasn’t been assessed yet."}},
@@ -1491,14 +1513,37 @@ $("#v-seen").addEventListener("click", () => tView("seen"));
 tApply();
 
 /* ================= SPECTRUM ================= */
+const TIER_DEF = {
+  "Limited":"Key stops leave no documents. What’s known is verbal or self-reported and can’t be checked.",
+  "Varies":"It depends on how the puppy entered. Some entries come with history; others with none.",
+  "Depends on the source":"Records exist for some breeders, programs or platforms and not others, so it’s case by case.",
+  "Abundant":"Most stops create documented records. They exist, but they’re often held privately and aren’t easy to get."
+};
+const TIER_WHY = {
+  rehoming:"Paperwork rarely travels with the dog.",
+  community:"No listing, business or sale record.",
+  flipper:"The flipper’s word is the only source.",
+  rescueresale:"Records point to the rescue, not the breeder.",
+  found:"There’s no origin to trace.",
+  norights:"Lineage records stop at the buyer.",
+  shelter:"Owner surrenders carry history; strays don’t. Shelters rarely know the parents, and a municipal shelter’s records can be fuller than a small rescue’s.",
+  guardian:"Depends on the program’s contracts.",
+  small:"Contracts and health certificates, if used.",
+  fashion:"Public posts, but sales move to DMs and calls.",
+  online:"Transport records and health certificates, but platforms may not share their data.",
+  petstore:"Health certificates, sale and transport records, licensed sourcing.",
+  niche:"Lineage, pedigree and show records."
+};
+function tierOf(k) { const t = TIERS.find(([, ks]) => ks.includes(k)); return t ? t[0] : null; }
 const TIERS = [["Limited",["rehoming","community","flipper","rescueresale","found","norights"]],["Varies",["shelter"]],["Depends on the source",["guardian","small","fashion","online"]],["Abundant",["petstore","niche"]]];
 const spec = $("#spec");
 TIERS.forEach(([label, ks]) => {
   const t = document.createElement("div"); t.className = "tier";
-  t.innerHTML = `<h5>${label}</h5><div></div>`;
-  ks.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${PATHS[k].name} <span aria-hidden="true">→</span>`; b.addEventListener("click", () => selectPath(k, {scroll:true})); t.lastChild.appendChild(b); });
+  t.innerHTML = `<h5>${label}</h5><p class="tdef">${TIER_DEF[label]}</p><div></div>`;
+  ks.forEach(k => { const w = document.createElement("div"); w.className = "titem"; const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${PATHS[k].name} <span aria-hidden="true">→</span>`; b.addEventListener("click", () => selectPath(k, {scroll:true})); w.appendChild(b); const why = document.createElement("span"); why.className = "why"; why.textContent = TIER_WHY[k]; w.appendChild(why); t.lastChild.appendChild(w); });
   spec.appendChild(t);
 });
+{ const na = document.createElement("p"); na.className = "tnote"; na.innerHTML = `<b>Not yet assessed:</b> ${PATHS.research.name}. How well records follow these dogs hasn’t been looked at yet.`; spec.after(na); }
 
 /* ================= FRAMEWORK TOGGLE ================= */
 const fw = $("#fw"); let fwRun = 0;
